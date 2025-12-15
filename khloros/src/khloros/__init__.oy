@@ -1,0 +1,77 @@
+"""
+khloros
+~~~~~~~~~
+
+A collection of utilities for processing Earth Engine image collections,
+including loading, cleaning, interpolation, smoothing, trend analysis, and visualization.
+"""
+
+# Package metadata
+__version__ = "0.1.0"
+__author__ = "Francisca Gomes"
+
+# Import top-level dependencies (optional, for convenience)
+import ee
+import geemap
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Import all of your functions from the module
+from .mymodule import (
+    initialise_ee,
+    get_roi_from_kmz,
+    get_collection,
+    cleaning_collection,
+    interpolate_missing_points,
+    remove_seasonal_component,
+    whittaker_smoothing,
+    get_maximum_clean_smooth_server,
+    difference_between_clean_smooth_server,
+    calc_weights_server,
+    ee_savgol_coeffs,
+    iterative_savgol_smoothing,
+    theil_sen_conover,
+    mann_kendall_test,
+    relative_evi_change,
+    colour_map,
+    export_map_to_gee,
+    get_KG_polygons,
+    get_KG_outside_GS,
+    get_distribution,
+    processing_pipeline,
+    histogram_sampling_mean_collection,
+    compute_cross_correlation,
+    compute_climate_mean_collection,
+    plot_two_collections_dual_axes,
+)
+
+# Define what’s available when someone does `from mypackage import *`
+__all__ = [
+    "initialise_ee",
+    "get_roi_from_kmz",
+    "get_collection",
+    "cleaning_collection",
+    "interpolate_missing_points",
+    "remove_seasonal_component",
+    "whittaker_smoothing",
+    "get_maximum_clean_smooth_server",
+    "difference_between_clean_smooth_server",
+    "calc_weights_server",
+    "ee_savgol_coeffs",
+    "iterative_savgol_smoothing",
+    "theil_sen_conover",
+    "mann_kendall_test",
+    "relative_evi_change",
+    "colour_map",
+    "export_map_to_gee",
+    "get_KG_polygons",
+    "get_KG_outside_GS",
+    "get_distribution",
+    "processing_pipeline",
+    "histogram_sampling_mean_collection",
+    "compute_cross_correlation",
+    "compute_climate_mean_collection",
+    "plot_two_collections_dual_axes",
+]

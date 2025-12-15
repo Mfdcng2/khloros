@@ -1,0 +1,1384 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement H
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 3cm
+\topmargin 3cm
+\rightmargin 3cm
+\bottommargin 3cm
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Monitoring Vegetation Trends as a Result of Climate Change - Summary
+\end_layout
+
+\begin_layout Author
+Francisca Gomes
+\end_layout
+
+\begin_layout Standard
+Word count: 
+\begin_inset Formula $997$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The main goal of this project was to reproduce and validate the results
+ from the article “Greening and Browning Trends on the Pacific Slope of
+ Peru and Northern Chile” by Lepage 
+\emph on
+et al.
+
+\emph default
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Article"
+literal "false"
+
+\end_inset
+
+.
+ In this article, MODIS Enhanced Vegation Index (EVI) time series between
+ the years of 
+\begin_inset Formula $2000$
+\end_inset
+
+ and 
+\begin_inset Formula $2020$
+\end_inset
+
+ were processed and analysed to find greening and browning trends per pixel
+ within a region of interest.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/ROI.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Region of Interest
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For this purpose Google Earth Engine (GEE)'s Python API was used.
+ This API gives access to a catalog of data products including remote sensing
+ data from different satellites such as MODIS Terra and Aqua (NASA), Landsat
+ (NASA) and Sentinel
+\begin_inset Formula $-2$
+\end_inset
+
+ (ESA).
+ 
+\end_layout
+
+\begin_layout Standard
+When selecting suitable satellite datasets for vegetation monitoring and
+ land surface analysis, spatial resolution, temporal coverage and data homogenei
+ty are key factors.
+ MODIS offers a moderate resolution of 
+\begin_inset Formula $250\mathrm{m}$
+\end_inset
+
+ with frequent observations since 
+\begin_inset Formula $2000$
+\end_inset
+
+.
+ This is ideal for tracking large-scale trends over two decades.
+ Landsat, operational since 
+\begin_inset Formula $1972$
+\end_inset
+
+ across nine distinct missions, offers finer spatial resolutions 
+\begin_inset Formula $\left(15-100\mathrm{m}\right)$
+\end_inset
+
+ at the cost of cross-sensor variability.
+ The more recent Sentinel
+\begin_inset Formula $-2$
+\end_inset
+
+, introduced in 
+\begin_inset Formula $2015$
+\end_inset
+
+, provides the highest spatial detail 
+\begin_inset Formula $\left(10-60\mathrm{m}\right)$
+\end_inset
+
+ hence is especially powerful for current high-detail applications.
+ Yet, its shorter archive limits its utility for long-term change detection.
+\end_layout
+
+\begin_layout Standard
+To prioritize temporal depth and dataset uniformity, this study selected
+ the MODIS 
+\begin_inset Formula $MOD13Q1.061$
+\end_inset
+
+ product for all trend analyses, foregoing higher resolution alternatives
+ in favor of a continuous, homogeneous time series.
+ Notably, the original article used the 
+\begin_inset Formula $MOD13Q1.006$
+\end_inset
+
+ data product which has since been replaced by the version 
+\begin_inset Formula $061$
+\end_inset
+
+.
+ Note this collection is based on 
+\begin_inset Formula $16-$
+\end_inset
+
+day composite imagery, where individual observations are aggregated to produce
+ a single representative value every 
+\begin_inset Formula $16$
+\end_inset
+
+ days.
+\end_layout
+
+\begin_layout Standard
+To monitor vegetation dynamics there are two indices widely used, namely
+ Normalised Difference Vegetation Index (NDVI) and Enhanced Vegetation Index
+ (EVI).
+ NDVI quantifies greenness by measuring the difference between near-infrared
+ 
+\begin_inset Formula $\left(NIR\right)$
+\end_inset
+
+ and red light 
+\begin_inset Formula $\left(R\right)$
+\end_inset
+
+ reflectances:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+NDVI=\frac{NIR-R}{NIR+R}\label{eq:NDVI}
+\end{equation}
+
+\end_inset
+
+While EVI adjusts for canopy background and atmospheric distortion, improving
+ sensitivity in arid and low-vegetation zones, this index also uses blue
+ light reflectance 
+\begin_inset Formula $B$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+EVI=\frac{G\cdot\left(\rho_{NIR}-\rho_{R}\right)}{\left(\rho_{NIR}+C_{1}\rho_{R}-C_{2}\rho_{B}+L\right)}=\frac{2.5\cdot\left(\rho_{NIR}-\rho_{R}\right)}{\left(\rho_{NIR}+6\rho_{R}-7.5\rho_{B}+1\right)}\label{eq:EVI-1}
+\end{equation}
+
+\end_inset
+
+here 
+\begin_inset Formula $G$
+\end_inset
+
+ is the gain factor, 
+\begin_inset Formula $\rho_{NIR}$
+\end_inset
+
+, 
+\begin_inset Formula $\rho_{R}$
+\end_inset
+
+ and 
+\begin_inset Formula $\rho_{B}$
+\end_inset
+
+ are atmospherically corrected surface reflectances, 
+\begin_inset Formula $L$
+\end_inset
+
+ is the canopy background adjustment factor, and 
+\begin_inset Formula $C_{1}$
+\end_inset
+
+, 
+\begin_inset Formula $C_{2}$
+\end_inset
+
+ are aerosol resistance coefficients 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "EVI_formula,EVI_formula_2,NDVI_EVI_formulae"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+To leverage GEE's API properties we used fully server-side functions, which
+ implies all expensive computations were done in Google's cloud infrastructure.
+ This approach eliminates the need for specialised local hardware and markedly
+ reduces processing time.
+ To emphasise the speed up with this method, the first draft to reproduce
+ the article's workflow pipeline was initially implemented using client-side
+ functions.
+ From running this pipeline for small experiments the estimated time to
+ analyse the whole region of interest was about 
+\begin_inset Formula $10$
+\end_inset
+
+ days.
+ With the server-side implementation, running this pipeline takes about
+ 
+\begin_inset Formula $20\mathrm{s}$
+\end_inset
+
+ to generate a map and then about 
+\begin_inset Formula $10\mathrm{min}$
+\end_inset
+
+ to render the whole processed region of interest.
+\end_layout
+
+\begin_layout Standard
+The workflow pipeline consisted of multiple steps.
+ First, pixels with fewer than 29.3 % valid temporal observations were masked
+ to ensure data robustness for later Theil-Sen regression.
+ Missing values in the remaining time series were filled via linear interpolatio
+n.
+ To isolate and remove the seasonal component, we implemented a server‐side
+ function modeled after the source code of 
+\begin_inset Formula $\mathtt{statsmodels.seasonal\_decompose}$
+\end_inset
+
+ (used in the original article), which extracts the seasonal component through
+ moving averages.
+ The detrended series was then subjected to Whittaker smoothing, a penalized
+ least‐squares approach that effectively preserves the overall trend while
+ suppressing high frequency noise common in satellite data.
+ 
+\end_layout
+
+\begin_layout Standard
+A Savitzky-Golay filter was applied to generate an upper envelope curve,
+ mitigating downward spikes caused by persistent cloud cover or snow/ice
+ contamination in the 
+\begin_inset Formula $16-$
+\end_inset
+
+day composite imagery.
+ And a final Whittaker smoothing was applied for further noise suppression.
+ We quantified 
+\begin_inset Formula $20-$
+\end_inset
+
+year greening and browning trends using the Theil-Sen regression estimator,
+ a robust alternative to OLS that derives the median slope from all pairwise
+ observations and is less sensitive to outliers and anomalies 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "theil-sen,Theil-sen_remote_sensing"
+literal "false"
+
+\end_inset
+
+.
+ The intercept was computed via the Conover method:
+\begin_inset Formula 
+\begin{equation}
+b=\tilde{y}-m\tilde{x}\label{eq:Conover}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\tilde{x}$
+\end_inset
+
+ and 
+\begin_inset Formula $\tilde{y}$
+\end_inset
+
+ denote the medians of the time 
+\begin_inset Formula $\left(x\right)$
+\end_inset
+
+ and observed index 
+\begin_inset Formula $\left(y\right)$
+\end_inset
+
+ values, respectively 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Conover_method"
+literal "false"
+
+\end_inset
+
+.
+ Unlike the previous procedures, there exists a GEE Python API server-side
+ inbuilt function 
+\begin_inset Formula $Reducer.sensSlope$
+\end_inset
+
+ that implements Theil-Sen regression with this intercept method.
+ Pixels with positive slopes were classified as greening, while those with
+ negative slopes were deemed browning.
+\end_layout
+
+\begin_layout Standard
+The fitted linear model’s validity was confirmed using the Mann-Kendall
+ test, with trends deemed significant if 
+\begin_inset Formula $\tau>0.2$
+\end_inset
+
+ and 
+\begin_inset Formula $p<0.05$
+\end_inset
+
+.
+ This combined methodology, robust slope and intercept estimation followed
+ by a formal significance test, ensures that identified greening or browning
+ trends over the 
+\begin_inset Formula $20-$
+\end_inset
+
+year period are both robust and reproducible.
+\end_layout
+
+\begin_layout Standard
+The relative change was then calculated:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Delta_{\mathrm{band}}=\frac{\mathrm{slope}\times\left(\mathrm{\mathbf{len}}\left(\mathrm{time\;series}\right)-1\right)}{\mathrm{intercept}-\mathrm{slope}\times\mathrm{\mathbf{len}\left(truncated\;points\right)}}\label{eq:relative-change}
+\end{equation}
+
+\end_inset
+
+where any denominator values within 
+\begin_inset Formula $\pm10^{-6}$
+\end_inset
+
+ were replaced with 
+\begin_inset Formula $10^{-6}$
+\end_inset
+
+ to avoid division by zero.
+ Truncation is a byproduct from moving averages in seasonal decomposition.
+ Changes outside 
+\begin_inset Formula $\pm200\%$
+\end_inset
+
+ were excluded, as such extreme changes are likely artifacts of very low
+ initial EVI (e.g.
+ clouds or ice) rather than real vegetation dynamics.
+\end_layout
+
+\begin_layout Standard
+The results from this procedure were:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/EVI_change_all_roi.png
+	scale 22
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+All Pixels
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/ss_EVI_change.png
+	scale 22
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Statstically Significant
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative EVI Change for MODIS in the Region of Interest Clipped to 
+\begin_inset Formula $\left[-10\%,60\%\right]$
+\end_inset
+
+ for All and Statistically Significant Pixels
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+We can identify a greening strip along the Pacific slope of Peru and northern
+ Chile, as expected.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/GreeningStrip.png
+	scale 22
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Greening Strip Outline
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+There has been a global greening trend recorded in multiple studies 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Greening_Peru,Greening_study_china,Greening_study_plateau,Greening_study_world"
+literal "false"
+
+\end_inset
+
+.
+ This may be due to rising global 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ levels, which induce higher photosynthetic activity 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "CO2-fertilisation"
+literal "false"
+
+\end_inset
+
+.
+ To quantify the correlations among the relative EVI change distributions
+ for different climate zones inside and outside the GS we calculated the
+ cross-correlations:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="7" columns="7">
+<features booktabs="true" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BWk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BSk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BWh
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BWk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BSk
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BWh
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.552$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.716$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.752$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.848$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.711$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.762$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BWk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.534$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.765$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.711$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.783$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.654$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BSk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.741$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.812$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.661$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.768$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.887$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.989$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.969$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BWh
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.847$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.873$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BWk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.940$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Cross-Correlations from Sampled Mean EVI
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+And found that zones in the greening strip have a much higher correlation
+ between them than with their respective KG zones outside the strip.
+ 
+\end_layout
+
+\begin_layout Standard
+Some extensions beyond the optimisation of the code were applying this analysis
+ to a 
+\begin_inset Formula $25-$
+\end_inset
+
+year time period 
+\begin_inset Formula $\left(2000-2024\right)$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/2000-2024.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative EVI Change for MODIS in the Region of Interest Clipped to 
+\begin_inset Formula $\left[-10\%,60\%\right]$
+\end_inset
+
+ for All Pixels 
+\begin_inset Formula $2000-2024$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+And using NDVI:
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/NDVI.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative NDVI Change for MODIS in the Region of Interest Clipped to 
+\begin_inset Formula $\left[-10\%,60\%\right]$
+\end_inset
+
+ for All Pixels
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Hence, created a python package called 
+\begin_inset Formula $\mathtt{khloros}$
+\end_inset
+
+ to automatically implement this pipeline server-side on GEE.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+btprint "btPrintCited"
+bibfiles "DIS_proj"
+options "plain"
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: khloros
+Version: 0.1.0
+Summary: Utilities for Earth Engine workflows: loading, cleaning, interpolation, smoothing, trend analysis, and visualization of image collections.
+Author-email: Your Name <you@example.com>
+License: MIT
+Keywords: earth-engine,geemap,geopandas,evi,remote-sensing,time-series
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Topic :: Scientific/Engineering :: GIS
+Classifier: Topic :: Scientific/Engineering :: Information Analysis
+Requires-Python: >=3.7
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: earthengine-api>=0.1.343
+Requires-Dist: geemap>=0.17.0
+Requires-Dist: geopandas>=0.12.0
+Requires-Dist: numpy>=1.21.0
+Requires-Dist: pandas>=1.3.0
+Requires-Dist: matplotlib>=3.4.0
+Dynamic: license-file

@@ -1,0 +1,5114 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement H
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize a4paper
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 3cm
+\topmargin 3cm
+\rightmargin 3cm
+\bottommargin 3cm
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Monitoring Vegetation Trends as a Result of Climate Change
+\end_layout
+
+\begin_layout Author
+Francisca Gomes
+\end_layout
+
+\begin_layout Standard
+Word count: 
+\begin_inset Formula $6876$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset toc
+LatexCommand tableofcontents
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Declaration
+\end_layout
+
+\begin_layout Standard
+This project utilised Large Language Models (LLMs) as tools to assist in
+ writing and debugging code.
+\end_layout
+
+\begin_layout Section
+Aim
+\end_layout
+
+\begin_layout Standard
+The aim of this project was to reproduce and validate the results found
+ in “Greening and Browning Trends on the Pacific Slope of Peru and Northern
+ Chile ” by Lepage 
+\emph on
+et al.
+\end_layout
+
+\begin_layout Section
+Introduction
+\end_layout
+
+\begin_layout Standard
+This project investigates long-term vegetation trends in a targeted area
+ spanning a region of Peru and northern Chile with a focus on identifying
+ signs of greening or browning.
+ Utilising satellite-derived vegetation indices, specifically the Normalised
+ Difference Vegetation Index (NDVI) and the Enhanced Vegetation Index (EVI),
+ sourced from Google Earth Engine (GEE), we conducted a comprehensive temporal
+ analysis of vegetation dynamics.
+\end_layout
+
+\begin_layout Standard
+To uncover underlying patterns and long-term trends, the data was cleaned
+ and processed through a series of statistical methods.
+ These included seasonal decomposition techniques to isolate annual cycles,
+ as well as smoothing methods such as Whittaker smoothing and Savitzky-Golay
+ fitting, to reduce noise and emphasise trend signals.
+\end_layout
+
+\begin_layout Standard
+Ultimately, the project provides insight into whether vegetation cover in
+ this arid-to-semiarid region is undergoing significant changes in the past
+ 
+\begin_inset Formula $20$
+\end_inset
+
+ years, potentially linked to climatic shifts or human activity.
+\end_layout
+
+\begin_layout Standard
+All data processing in this project was performed using server-side functions
+ within the GEE Python API, eliminating the need for local computational
+ resources.
+ To facilitate broader accessibility, a custom Python package named 
+\begin_inset Formula $\mathtt{khloros}$
+\end_inset
+
+ was developed, enabling users to conduct similar vegetation analyses for
+ their region and satellite of choice entirely remotely.
+ This name was chosen as it means
+\emph on
+ 
+\emph default
+
+\begin_inset Quotes eld
+\end_inset
+
+green
+\begin_inset Quotes erd
+\end_inset
+
+ in Greek (
+\begin_inset Quotes eld
+\end_inset
+
+green
+\begin_inset Quotes erd
+\end_inset
+
+ was already taken).
+\end_layout
+
+\begin_layout Section
+Background and Literature Review
+\end_layout
+
+\begin_layout Standard
+A literature review was conducted to gain a deeper understanding of the
+ methodologies, context, and scientific background of the study that this
+ project aimed to reproduce.
+ The focal paper for this review was “Greening and Browning Trends on the
+ Pacific Slope of Peru and Northern Chile ” by Lepage 
+\emph on
+et al.
+
+\emph default
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Article"
+literal "false"
+
+\end_inset
+
+, which analyses long-term vegetation dynamics using satellite-derived data
+ and statistical techniques in a targeted region.
+\end_layout
+
+\begin_layout Standard
+In ecological and environmental understanding, vegetation dynamics in the
+ context of climate change is a central concern, particularly in sensitive
+ biogeographical regions such as the Pacific slope of Peru and northern
+ Chile.
+ This highly vulnerable arid and mountainous zone features significant biodivers
+ity and endemism, yet its vegetation changes remain understudied.
+ Recent research leveraging remote sensing technologies offer novel insights
+ into how climate drivers 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "ClimatDrivers"
+literal "false"
+
+\end_inset
+
+ and anthropogenic factors such as temperature, moisture and atmospheric
+ 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ influence photosynthetic activity in these areas.
+\end_layout
+
+\begin_layout Standard
+The relationship between climatic conditions and vegetation is foundational
+ in biogeography.
+ The Köppen-Geiger classification system, used for defining climate zones,
+ provides a framework for understanding how biome distributions relate to
+ macroclimatic variables such as temperature and precipitation.
+ This classification employs a combination of letters to denote major climatic
+ types (A-E) and their sub-categories (precipitation and temperature), thereby
+ distinguishing 30+ unique climate zones 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Koppen-map"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/map.png
+	scale 22
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Köppen-Geiger Classification System World Map 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Koppen-map"
+literal "false"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Four climate zones dominate in the region of interest (roi): BWk (cold desert),
+ BWh (hot desert), BSk (cold steppe) and ET (polar tundra).
+ These zones are situated along a sharp east-west humidity and temperature
+ gradient, influenced by complex orographic and oceanic patterns, notably
+ the Humboldt Current which is 
+\begin_inset Quotes eld
+\end_inset
+
+a cold water ocean current that flows north from Antarctica along the west
+ coast of South America
+\begin_inset Quotes erd
+\end_inset
+
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Humboldt_current"
+literal "false"
+
+\end_inset
+
+, the Intertropical Convergence Zone (ITCZ) which is a band generally near
+ the equator of low pressure that leads to the creation of storms and rain
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "ITCZ"
+literal "false"
+
+\end_inset
+
+, and also highly influenced by the El Niño Southern Oscillation (ENSO),
+ which is a cyclical phenomenon in the Pacific ocean regarding upwelling
+ and redirection of cold water masses that can affect global weather 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "El_nino"
+literal "false"
+
+\end_inset
+
+.
+ These drivers create pronounced spatial variability in moisture and temperature
+, shaping distinctive ecological communities 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Article"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Vegetation dynamics are increasingly monitored using satellite-derived indices
+ such as the Normalised Difference Vegetation Index (NDVI) and the Enhanced
+ Vegetation Index (EVI).
+ NDVI quantifies greenness by measuring the difference between near-infrared
+ 
+\begin_inset Formula $\left(NIR\right)$
+\end_inset
+
+ and red light 
+\begin_inset Formula $\left(R\right)$
+\end_inset
+
+ reflectances:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+NDVI=\frac{NIR-R}{NIR+R}\label{eq:NDVI}
+\end{equation}
+
+\end_inset
+
+While EVI adjusts for atmospheric distortion and canopy background, offering
+ improved sensitivity in arid and low-vegetation settings, this index also
+ uses blue light reflectance 
+\begin_inset Formula $B$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+EVI=\frac{G\cdot\left(\rho_{NIR}-\rho_{R}\right)}{\left(\rho_{NIR}+C_{1}\rho_{R}-C_{2}\rho_{B}+L\right)}=\frac{2.5\cdot\left(\rho_{NIR}-\rho_{R}\right)}{\left(\rho_{NIR}+6\rho_{R}-7.5\rho_{B}+1\right)}\label{eq:EVI}
+\end{equation}
+
+\end_inset
+
+here 
+\begin_inset Formula $G$
+\end_inset
+
+ is the gain factor, 
+\begin_inset Formula $\rho_{NIR}$
+\end_inset
+
+, 
+\begin_inset Formula $\rho_{R}$
+\end_inset
+
+ and 
+\begin_inset Formula $\rho_{B}$
+\end_inset
+
+ are atmospherically corrected surface reflectances, 
+\begin_inset Formula $L$
+\end_inset
+
+ is the canopy background adjustment factor, and 
+\begin_inset Formula $C_{1}$
+\end_inset
+
+, 
+\begin_inset Formula $C_{2}$
+\end_inset
+
+ are aerosol resistance coefficients 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "EVI_formula,EVI_formula_2,NDVI_EVI_formulae"
+literal "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Based on the wavelength-dependent behaviour of aerosol effects, the blue
+ band is more sensitive to atmospheric interference.
+ To adjust the red band accordingly, the atmospheric resistance approach
+ uses the blue band.
+ The aim is to develop a function, 
+\begin_inset Formula $f_{\lambda}\left(\rho_{\lambda},\rho_{B}-\rho_{R}\right)$
+\end_inset
+
+, that remains unaffected by fluctuations in aerosol conditions 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "EVI_formula"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+These indices allow researchers to identify greening (increasing photosynthetic
+ activity) or browning (decline in vegetation) patterns over time, in time
+ series analysis.
+ As the ocean absorbs 
+\begin_inset Formula $NIR$
+\end_inset
+
+ and reflects 
+\begin_inset Formula $R$
+\end_inset
+
+, we can calculate the expected 
+\begin_inset Formula $NDVI$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+NDVI_{ocean}=\frac{NIR-R}{NIR+R}\rightarrow-1
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Rightarrow NIR-R\rightarrow-NIR-R\label{eq:ocean-NDVI}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\Rightarrow NIR\rightarrow-NIR\rightarrow0
+\]
+
+\end_inset
+
+Contrastingly, plants reflect 
+\begin_inset Formula $NIR$
+\end_inset
+
+ and absorb 
+\begin_inset Formula $R$
+\end_inset
+
+, hence:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+NDVI_{plants}=\frac{NIR-R}{NIR+R}\rightarrow1
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Rightarrow NIR-R\rightarrow NIR+R\label{eq:plants-NDVI}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\Rightarrow-R\rightarrow R\rightarrow0
+\]
+
+\end_inset
+
+Thus, increasing 
+\begin_inset Formula $NDVI$
+\end_inset
+
+ implies greening and decreasing 
+\begin_inset Formula $NDVI$
+\end_inset
+
+ implies browning.
+ 
+\end_layout
+
+\begin_layout Standard
+It is generally accepted that increasing vegetation trends being observed
+ or 
+\emph on
+global greening
+\emph default
+ is directly linked to rising atmospheric 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ concentrations, improving water-use efficiency in photosynthesis 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Article"
+literal "false"
+
+\end_inset
+
+.
+ However, in mountainous or arid environments, such trends are more complex
+ due to elevation-driven variability in temperature, precipitation, and
+ land use.
+\end_layout
+
+\begin_layout Standard
+Despite extensive research in tropical forests such as the Amazon, there
+ is a lack of studies focusing on the Andean Pacific slope.
+ This region is characterised by high environmental fragility, extreme water
+ scarcity in urban centers (e.g.
+ Lima, Arequipa in Peru and Antofagasta in Chile)
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Water_scarce_Lima,Water_scarce_Arequipa,Water_scarce_Antofagasta"
+literal "false"
+
+\end_inset
+
+, and rich in endemic flora.
+ Its varied topography, from coastal zones below 
+\begin_inset Formula $1200\mathrm{m}$
+\end_inset
+
+ dominated by agriculture to high-altitude grasslands over 
+\begin_inset Formula $3500\mathrm{m}$
+\end_inset
+
+ used for grazing 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Grazing"
+literal "false"
+
+\end_inset
+
+, creates a mosaic of environmental niches.
+ Anthropogenic pressures, including deforestation, land degradation, and
+ large-scale infrastructure development, exacerbate ecosystem vulnerability.
+ Vegetation changes in such regions may be driven not only by global factors
+ like 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ but also by local-scale changes in moisture availability, altitude, land
+ use, and seasonal weather dynamics 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Article"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Several recent studies have documented significant vegetation changes across
+ the world with a general trend toward greening observed in multiple regions.
+ In China, Yi 
+\emph on
+et al.
+
+\emph default
+ analysed terrestrial vegetation dynamics from 
+\begin_inset Formula $2000$
+\end_inset
+
+ to 
+\begin_inset Formula $2020$
+\end_inset
+
+ and found greening trends in 
+\begin_inset Formula $25\%$
+\end_inset
+
+ of the study region 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Greening_study_china"
+literal "false"
+
+\end_inset
+
+.
+ Another study in the Qinghai-Tibetan Plateau also found an increase in
+ vegetation in 
+\begin_inset Formula $25\%$
+\end_inset
+
+ of the area over a period of 
+\begin_inset Formula $20$
+\end_inset
+
+-years 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Greening_study_plateau"
+literal "false"
+
+\end_inset
+
+.
+ According to Cortés 
+\emph on
+et al.
+
+\emph default
+ 
+\begin_inset Formula $\sim15\%$
+\end_inset
+
+ of the terrestrial land surface is greening and have detected several greening
+ hotspots compared to 
+\begin_inset Formula $\sim20$
+\end_inset
+
+ years ago 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Greening_study_world"
+literal "false"
+
+\end_inset
+
+.
+ Specifically in Peru, Polk 
+\emph on
+et al.
+
+\emph default
+ found evidence that the country's territory is following the global greening
+ trend 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Greening_Peru"
+literal "false"
+
+\end_inset
+
+.
+ Together, these studies highlight the spatial complexity and regional variabili
+ty of vegetation change, while reinforcing a broader pattern of greening
+ over the past two decades.
+\end_layout
+
+\begin_layout Standard
+It is hypothesised that the region of interest will exhibit an overall trend
+ of vegetation greening over the study period.
+ Possibly with spatial variability resulting in some areas experiencing
+ more pronounced greening than others, and a limited number of areas potentially
+ showing signs of browning.
+\end_layout
+
+\begin_layout Section
+Materials and Methods
+\end_layout
+
+\begin_layout Subsection
+Region of Interest
+\end_layout
+
+\begin_layout Standard
+As mentioned previosuly, this study focuses on the arid Pacific slope of
+ South America.
+ To restrict analysis to the region of interest, a KMZ file was created
+ using Google Earth Pro.
+ This file was then uploaded to GEE and converted into an 
+\begin_inset Formula $\mathtt{ee.Polygon}$
+\end_inset
+
+ object for spatial filtering.
+ In the GEE API, an 
+\begin_inset Formula $\mathtt{ee.Geometry}$
+\end_inset
+
+ represents any spatial feature such as points, lines, or polygons, while
+ an 
+\begin_inset Formula $\mathtt{ee.Polygon}$
+\end_inset
+
+ is a specific subtype of 
+\begin_inset Formula $\mathtt{ee.Geometry}$
+\end_inset
+
+ defined by an ordered list of coordinate pairs that delineate a closed,
+ multi-vertex polygonal region for spatial filtering and analysis.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/ROI.png
+	scale 27
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Region of Interest Projected on Map Using Google Earth Pro
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The dataset used in the original article was MOD13Q1.006 Terra Vegetation
+ Indices 
+\begin_inset Formula $16$
+\end_inset
+
+-Day Global 
+\begin_inset Formula $250\mathrm{m}$
+\end_inset
+
+ resolution provided by NASA LP DAAC at the USGS EROS Center.
+ However, since publication this dataset has become deprecated.
+ Instead, users are encouraged to use MOD13Q1.061 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "modis_deprecated"
+literal "false"
+
+\end_inset
+
+, so it was what we used for this project.
+\end_layout
+
+\begin_layout Subsection
+Satellite Selection
+\end_layout
+
+\begin_layout Standard
+When selecting satellite datasets for vegetation monitoring and land surface
+ analysis, considerations such as spatial resolution, temporal coverage,
+ and data consistency over time play a critical role.
+ Among widely used datasets, the Moderate Resolution Imaging Spectroradiometer
+ (MODIS), operated aboard NASA’s Terra and Aqua satellites, has provided
+ consistent global coverage since 
+\begin_inset Formula $1999$
+\end_inset
+
+ (Terra) and 
+\begin_inset Formula $2002$
+\end_inset
+
+ (Aqua).
+ MODIS data are particularly valuable for large-scale, long-term monitoring
+ due to their high temporal resolution (daily to 
+\begin_inset Formula $16-$
+\end_inset
+
+day composites) and moderate spatial resolution, offering products at 
+\begin_inset Formula $250\mathrm{m}$
+\end_inset
+
+, 
+\begin_inset Formula $500\mathrm{m}$
+\end_inset
+
+, and 
+\begin_inset Formula $1\mathrm{km}$
+\end_inset
+
+ depending on the spectral band.
+ While MODIS is ideal for identifying general vegetation trends over time
+ and space, its relatively coarse spatial resolution limits its utility
+ for fine-scale analysis 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "MODIS_satellite"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In contrast, the Landsat program, initiated in 
+\begin_inset Formula $1972$
+\end_inset
+
+, offers a much finer spatial resolution of 
+\begin_inset Formula $15-100\mathrm{m}$
+\end_inset
+
+ for multispectral bands and has undergone nine iterations, from Landsat
+ 
+\begin_inset Formula $1$
+\end_inset
+
+ to the currently operational Landsat 
+\begin_inset Formula $9$
+\end_inset
+
+ (launched in 
+\begin_inset Formula $2021$
+\end_inset
+
+) 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Landsat3,Landsat6,Landsat7,Landsat8,Landsat_satellite"
+literal "false"
+
+\end_inset
+
+.
+ Each generation introduced updates in sensor technology and calibration,
+ resulting in variability in the spectral and radiometric properties of
+ the data 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Landsat_satellite_specs,Landsat_satellite"
+literal "false"
+
+\end_inset
+
+.
+ While this long-term archive makes Landsat uniquely suited for multi-decadal
+ studies of land surface dynamics, the heterogeneity among missions requires
+ careful preprocessing and synchronisation for time-series analysis.
+ Despite these challenges, Landsat remains a foundational dataset for moderate-r
+esolution earth observation due to its balance of spatial and temporal resolutio
+n.
+\end_layout
+
+\begin_layout Standard
+More recently, the Sentinel
+\begin_inset Formula $-2$
+\end_inset
+
+ mission, comprising Sentinel
+\begin_inset Formula $-2A$
+\end_inset
+
+ and Sentinel
+\begin_inset Formula $-2B$
+\end_inset
+
+ launched by the European Space Agency (ESA) in 
+\begin_inset Formula $2015$
+\end_inset
+
+ and 
+\begin_inset Formula $2017$
+\end_inset
+
+ respectively, provides imagery at resolutions of 
+\begin_inset Formula $10\mathrm{m}$
+\end_inset
+
+, 
+\begin_inset Formula $20\mathrm{m}$
+\end_inset
+
+, and 
+\begin_inset Formula $60\mathrm{m}$
+\end_inset
+
+ depending on the spectral band.
+ Sentinel
+\begin_inset Formula $-2$
+\end_inset
+
+ delivers high-frequency (
+\begin_inset Formula $5-$
+\end_inset
+
+day revisit) coverage, making it particularly suitable for detailed vegetation
+ monitoring, agricultural applications, and land cover classification 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Sentinel_specs"
+literal "false"
+
+\end_inset
+
+.
+ Its superior spatial resolution compared to MODIS and Landsat makes it
+ ideal for detecting small-scale vegetation changes, though its shorter
+ temporal archive limits its use in long-term historical analysis.
+\end_layout
+
+\begin_layout Standard
+In summary, the choice of dataset involves trade-offs between computing
+ spatial detail and temporal coverage.
+ MODIS offers broad, frequent observations ideal for tracking large-scale
+ trends over two decades.
+ Landsat provides a long historical record at moderate resolution, at the
+ cost of cross-sensor variability.
+ The more recent Sentinel
+\begin_inset Formula $-2$
+\end_inset
+
+ offers the finest spatial resolution among the three and is especially
+ powerful for current high-detail applications.
+ Prioritising data homogeneity and access to a longer temporal record, this
+ project used the MODIS dataset over higher-resolution but less temporally
+ consistent alternatives.
+ Thus, the data used in this study is from a period of 
+\begin_inset Formula $21$
+\end_inset
+
+ years starting from 
+\begin_inset Formula $2000-01-01$
+\end_inset
+
+ up to 
+\begin_inset Formula $2020-12-31$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="4">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Satellite
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Resolution
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Active Since
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Data Homogeneity
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MODIS
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $250\mathrm{m}$
+\end_inset
+
+, 
+\begin_inset Formula $500\mathrm{m}$
+\end_inset
+
+, and 
+\begin_inset Formula $1\mathrm{km}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $2000$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Good
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Landsat
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $15-100\mathrm{m}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1972$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Poor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Sentinel
+\begin_inset Formula $-2$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $10\mathrm{m}$
+\end_inset
+
+, 
+\begin_inset Formula $20\mathrm{m}$
+\end_inset
+
+, and 
+\begin_inset Formula $60\mathrm{m}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $2015$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Good
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Summary Table
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Projection
+\end_layout
+
+\begin_layout Standard
+MODIS data is provided in a sinusoidal projection known as the MODLAND Integeriz
+ed Sinusoidal Grid 
+\begin_inset Formula $\left(SR-ORG:6974\right)$
+\end_inset
+
+, instead of the default projection 
+\begin_inset Formula $WGS-84$
+\end_inset
+
+ (i.e.
+ longitude and latitude).
+ Within this projection, the dataset comprises 
+\begin_inset Formula $460$
+\end_inset
+
+ non-fill tiles, each covering an area of 
+\begin_inset Formula $10\text{°}\times10\text{°}$
+\end_inset
+
+ at the equator.
+ This projection is area-preserving, ensuring consistent spatial representation
+ across the dataset.
+ The tiling system is indexed using horizontal and vertical coordinates,
+ denoted as 
+\begin_inset Formula $\left(h,v\right)$
+\end_inset
+
+, where 
+\begin_inset Formula $h\in\left[0,35\right]$
+\end_inset
+
+ and 
+\begin_inset Formula $v\in\left[0,17\right]$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/MODIS_sinusoidal_grid1.gif
+	scale 44
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+MODIS native sinusoidal tile world map decomposition 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "MODIS_sino_img"
+literal "false"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Server-side
+\end_layout
+
+\begin_layout Standard
+In the GEE API, functions are executed either server-side or client-side,
+ with significant implications for performance and scalability.
+ Server-side functions operate within the GEE cloud infrastructure, allowing
+ computations to be performed in proximity to the data, which is particularly
+ advantageous given the vast size of Earth observation datasets such as
+ MODIS, Landsat, or Sentinel
+\begin_inset Formula $-2$
+\end_inset
+
+, each comprising terabytes of imagery spanning decades.
+ By contrast, client-side operations occur locally, on the user's machine,
+ and are generally limited in performance and memory.
+ Attempting to transfer large datasets to the client can lead to substantial
+ delays or even system failures.
+ Therefore, server-side processing is strongly preferred for handling large-scal
+e spatiotemporal analyses, as it enables efficient querying, filtering,
+ and transformation of data without the overhead of transferring imagery
+ across the network.
+ In this project, operations were designed to leverage server-side functionality
+ to ensure computational efficiency and scalability.
+ This server-side approach also eliminates the need for high-performance
+ local hardware, as the heavy computational workload is managed entirely
+ within Google's cloud infrastructure.
+ 
+\end_layout
+
+\begin_layout Section
+Data Analysis
+\end_layout
+
+\begin_layout Standard
+The workflow pipeline provided in the original article guided the structure
+ of the reproduced analysis.
+ The figure below reflects this workflow, under which the following steps
+ were executed accordingly, with minor adaptations.
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/ArticleWorkflow.png
+	scale 67
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Workflow from Original Article 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Article"
+literal "false"
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Workflow"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+It is important to note that the original article removed seasonality using
+ the Python package 
+\begin_inset Formula $\mathtt{statsmodels.tsa.seasonal.seasonal\_decompose}$
+\end_inset
+
+.
+ Furthermore, the Mann-Kendall test and the Theil-Sen and Conover slope
+ and intercept were calculated using 
+\begin_inset Formula $\mathtt{pymannkendall}$
+\end_inset
+
+ in the original article.
+ In this study, the source code from these packages was analysed and used
+ as inspiration to implement this procedure server-side (further details
+ below).
+\end_layout
+
+\begin_layout Subsection
+Data Cleaning
+\end_layout
+
+\begin_layout Standard
+Despite the advantages of MODIS satellite data, particularly its high temporal
+ resolution and global coverage, it is not without limitations.
+ Data quality can be affected by factors such as cloud cover, atmospheric
+ interference, and sensor anomalies, often resulting in missing or unreliable
+ pixel values on specific days.
+ Within the MODIS dataset, data points are categorised in the ‘SummaryQA’
+ band as missing, good, marginal, snow/ice, or cloudy, corresponding to
+ the labels 
+\begin_inset Formula $-1$
+\end_inset
+
+, 
+\begin_inset Formula $0$
+\end_inset
+
+, 
+\begin_inset Formula $1$
+\end_inset
+
+, 
+\begin_inset Formula $2$
+\end_inset
+
+, and 
+\begin_inset Formula $3$
+\end_inset
+
+, respectively.
+ To ensure data reliability in this study, pixels that contained less than
+ 
+\begin_inset Formula $29.3\%$
+\end_inset
+
+ valid temporal observations over the study period were excluded through
+ masking.
+ This threshold was chosen based on the minimum data availability required
+ for the Theil-Sen regression estimator to remain statistically robust and
+ produce reliable trend estimates later on in the study 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "293thresh"
+literal "false"
+
+\end_inset
+
+.
+ Accurate pixel masking also required extracting the true spatial resolution
+ of the MODIS data product.
+ While the nominal scale is theoretically 
+\begin_inset Formula $250\mathrm{m}$
+\end_inset
+
+, analysis revealed that the actual pixel size was around 
+\begin_inset Formula $231.7\mathrm{m}$
+\end_inset
+
+
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+The exact nominal scale for this MODIS product is 
+\begin_inset Formula $231.65635826395828$
+\end_inset
+
+ meters
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+To enable consistent temporal comparison across the time series and seasonal
+ decomposition, missing data points were linearly interpolated, for pixels
+ above the temporal observation threshold, ensuring sufficient data for
+ reliable interpolation.
+\end_layout
+
+\begin_layout Subsection
+Removing Seasonality
+\end_layout
+
+\begin_layout Standard
+To better understand temporal dynamics in environmental datasets, particularly
+ those with seasonal patterns such as vegetation indices, it is often necessary
+ to decompose the time series 
+\begin_inset Formula $Y_{t}$
+\end_inset
+
+ into its fundamental components: trend 
+\begin_inset Formula $T_{t}$
+\end_inset
+
+, seasonality 
+\begin_inset Formula $S_{t}$
+\end_inset
+
+, and residual 
+\begin_inset Formula $R_{t}$
+\end_inset
+
+.
+ This study implemented a server-side decomposition method inspired by the
+ 
+\begin_inset Formula $\mathtt{seasonal\_decompose}$
+\end_inset
+
+ function from the Python 
+\begin_inset Formula $\mathtt{statsmodels}$
+\end_inset
+
+ package as mentioned previously.
+\end_layout
+
+\begin_layout Standard
+The original implementation is a classical decomposition approach that relies
+ on moving averages to separate these three components, allowing for a clearer
+ analysis of long-term trends while controlling for cyclic seasonal variation.
+ The original decomposition supports both additive and multiplicative models.
+ The additive model assumes the time series is composed of linear summation
+ of its components such that:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+Y_{t}=T_{t}+S_{t}+R_{t}\label{eq:additive-seasonal-decomp}
+\end{equation}
+
+\end_inset
+
+while the multiplicative model assumes proportional relationships:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+Y_{t}=T_{t}\cdot S_{t}\cdot R_{t}\label{eq:multiplicative-seasonal-decomp}
+\end{equation}
+
+\end_inset
+
+In the context of this study an additive model was assumed.
+\end_layout
+
+\begin_layout Standard
+The function begins by validating the input time series, ensuring it contains
+ at least two full cycles of data and that it is free of missing or non-finite
+ values, requirements that are especially important in remote sensing applicatio
+ns where data gaps can be common.
+ In this case, there are on average 
+\begin_inset Formula $23$
+\end_inset
+
+ composite images per year, and hence require 
+\begin_inset Formula $46$
+\end_inset
+
+ points for two full cycles.
+ The function also allows for extrapolation of the trend at the boundaries,
+ which helps minimise edge effects often seen in convolution-based filtering.
+ After removing the trend, the remaining values are grouped by time step
+ within the seasonal cycle (e.g.
+ all Januaries, all Februaries, etc.), and their averages form the seasonal
+ component.
+ This approach assumes stationarity in the seasonal cycle, which is generally
+ suitable for datasets with well-defined and stable periodicity, such as
+ NDVI or EVI measurements across years.
+\end_layout
+
+\begin_layout Standard
+Finally, the residual component is computed by removing both the trend and
+ seasonal elements from the original series.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathrm{original}=\mathrm{trend}+\mathrm{seasonal}+\mathrm{residual}\label{eq:seasonal-decomp}
+\end{equation}
+
+\end_inset
+
+The output consists of all three components (trend, seasonal and residual),
+ which are returned in a structured format that facilitates further statistical
+ analysis.
+ While this method is described as naïve 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "SeasonalDecomp"
+literal "false"
+
+\end_inset
+
+, due to its simplifying assumptions and limitations in handling irregular
+ or shifting seasonality, it provides a computationally efficient and interpreta
+ble first-pass method for seasonal adjustment.
+ Hence, it is a practical foundation for trend detection in satellite-derived
+ vegetation datasets, particularly when integrated into a scalable server-side
+ framework such as GEE.
+\end_layout
+
+\begin_layout Standard
+Due to these assumptions, the residual component cannot be assumed to represent
+ the true noise in the signal with complete accuracy.
+ In practice, some degree of periodicity is occasionally still visible in
+ the residuals, indicating that the decomposition is not fully isolating
+ the seasonal signal.
+ To adress this we only subtract the seasonal component to obtain the deseasonal
+ised time series.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Seasonal_decompose_1pix.png
+	scale 50
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Deseasonalised Time Series and Seasonal Component for Random Pixel in ROI
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+To mitigate this additional noise, smoothing is applied.
+\end_layout
+
+\begin_layout Subsection
+Whittaker Smoothing
+\end_layout
+
+\begin_layout Standard
+Whittaker smoothing is particularly well-suited for time series analysis
+ in remote sensing applications due to its ability to balance fidelity to
+ the original data with the suppression of noise.
+ Defined by the following equation:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+O\left(z\right)=\left(y-z\right)^{\mathrm{T}}W_{0}\left(y-z\right)+\lambda z^{\mathrm{T}}D^{\mathrm{T}}Dz\label{eq: Whittaker}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $y$
+\end_inset
+
+ is a vector of length 
+\begin_inset Formula $N$
+\end_inset
+
+ of measured data, 
+\begin_inset Formula $z$
+\end_inset
+
+ is a smooth curve to fit, 
+\begin_inset Formula $W_{0}$
+\end_inset
+
+ is a matrix of weights (diagonal), 
+\begin_inset Formula $D$
+\end_inset
+
+ is the second derivative operator and 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ is a scalar penalty for the smoothing term 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Whittaker2"
+literal "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Unlike simple moving averages or low-pass filters, Whittaker smoothing formulate
+s the smoothing problem as a penalised least squares optimisation 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Whittaker"
+literal "false"
+
+\end_inset
+
+.
+ This ensures data is not horizontally shifted compared to other methods.
+ Furthermore, the method is computationally efficient and well-suited to
+ batch processing on large-scale datasets, making it compatible with cloud-based
+ geospatial platforms like GEE.
+\end_layout
+
+\begin_layout Standard
+Whittaker smoothing has the advantage of being less sensitive to data gaps
+ and irregular sampling, and it avoids assumptions about local polynomial
+ fitting or window sizes.
+ This makes it more robust for datasets with missing values or low-quality
+ observations, such as MODIS time series data.
+ 
+\end_layout
+
+\begin_layout Standard
+Several alternative smoothing techniques exist, such as simple moving averages
+ and LOESS (locally estimated scatterplot smoothing), but each has limitations
+ when applied to long, noisy satellite time series.
+ A simple moving average is easy to implement but requires choosing a fixed
+ window size.
+ Too small a window fails to remove high-frequency noise, while too large
+ a window can distort or overly dampen genuine trend features.
+ LOESS, a flexible locally weighted regression, offers excellent adaptability
+ to varying data densities but demands careful tuning of span and degree
+ parameters and is computationally intensive 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "LOESS1,LOESS2"
+literal "false"
+
+\end_inset
+
+.
+ These factors render it impractical for server-side processing of large
+ image collections.
+ In contrast, Whittaker smoothing formulates smoothing as a global penalised
+ least-squares problem with a single regularisation parameter, handling
+ missing values easily and scaling efficiently across millions of pixels,
+ making it the preferred choice for robust, large-scale time-series applications
+ in GEE.
+\end_layout
+
+\begin_layout Standard
+At this stage we applied Whittaker smoothing with the scalar penalty 
+\begin_inset Formula $\lambda=10$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Whittaker_smooth_1pix.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Whittaker Smoothed Time Series For a Random Pixel in ROI
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Savitzky-Golay Fitting
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Savitzky-Golay-Fitting"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $N^{0}$
+\end_inset
+
+ be the linearly interpolated and clean original time series, and 
+\begin_inset Formula $N^{tr}$
+\end_inset
+
+ be the Whittaker smoothed time series.
+ To mitigate downward spikes caused by cloud or ice contamination, we define
+ 
+\begin_inset Formula $N^{1}$
+\end_inset
+
+ as the element-wise maximum between the two series:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+N^{1}=\max\left(N^{0},N^{tr}\right)\label{eq:max-series-smooth}
+\end{equation}
+
+\end_inset
+
+ The absolute difference between the interpolated and smoothed values is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+d=\left|N^{0}-N^{tr}\right|\label{eq:difference}
+\end{equation}
+
+\end_inset
+
+and the maximum deviation is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+d_{max}=\max\left(d\right)\label{eq:maximum-difference}
+\end{equation}
+
+\end_inset
+
+These differences are then used to calculate fitting weights, as follows:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+W_{i}=\begin{cases}
+1 & \mathrm{when}\;N_{i}^{0}\geq N_{i}^{tr}\\
+1-\frac{d_{i}}{d_{max}} & \mathrm{when}\;N_{i}^{0}<N_{i}^{tr}
+\end{cases}\label{eq:weights}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The upper envelope of the time series is defined as the element-wise maximum
+ between the original linearly interpolated series 
+\begin_inset Formula $N^{0}$
+\end_inset
+
+ and the fitted series 
+\begin_inset Formula $N^{fit}$
+\end_inset
+
+, which is obtained using the Savitzky-Golay smoothing method (refer to
+ previous subsection 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Savitzky-Golay-Fitting"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ This yields an updated series:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+N^{k}=\max\left(N^{0},N^{\mathrm{fit}}\right)\label{eq:SavGol-max}
+\end{equation}
+
+\end_inset
+
+To evaluate the quality of the fit at each iteration, a fitting index is
+ calculated as:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+F_{k}=\sum_{i=1}^{n}\left|N_{i}^{k}-N_{i}^{0}\right|\times W_{i}\label{eq:SavGol-fit}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $W_{i}$
+\end_inset
+
+ is the fitting weights for each time step 
+\begin_inset Formula $i$
+\end_inset
+
+.
+ Ideally, this fitting process should be carried out iteratively, updating
+ 
+\begin_inset Formula $N_{k}$
+\end_inset
+
+ and 
+\begin_inset Formula $F_{k}$
+\end_inset
+
+ until a convergence criterion is met.
+ Specifically when 
+\begin_inset Formula $F_{k-1}\geq F_{k}\leq F_{k+1}$
+\end_inset
+
+.
+ However, due to limitations of the server-side execution environment, such
+ iterative logic cannot be dynamically implemented.
+ Server-side functions do not support unbounded while loop logic.
+ As a practical alternative, a fixed number of iterations was chosen based
+ on empirical testing to ensure convergence of the fitted series.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Upper_envelope_1pix.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Savitzky-Golay Upper Envelope Fitting For a Random Pixel
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+After visually and empirically testing the best window length and polynomial
+ order parameters were 
+\begin_inset Formula $9$
+\end_inset
+
+ and 
+\begin_inset Formula $6$
+\end_inset
+
+, respectively.
+ For further smoothing purposes another Whittaker smoothing was applied
+ to the Savitzky-Golay fitted time series, with the scalar penalty term
+ set to 
+\begin_inset Formula $\lambda=2$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Theil-Sen Regression 
+\end_layout
+
+\begin_layout Standard
+The slope of the trend within the processed time series was estimated using
+ the Theil-Sen regression method, a robust statistical approach particularly
+ suited for environmental datasets prone to outliers and anomalies 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "theil-sen,Theil-sen_remote_sensing"
+literal "false"
+
+\end_inset
+
+.
+ Unlike ordinary least squares (OLS) regression, which can be disproportionately
+ influenced by extreme values, Theil-Sen regression computes the median
+ slope from all pairwise combinations of points, ensuring greater robustness
+ against irregularities and providing a more reliable representation of
+ the underlying temporal trend 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "theil-sen,theil_sen_sklearn"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In the original study, the intercept 
+\begin_inset Formula $b$
+\end_inset
+
+ of the linear trend was determined via the Conover method, defined as:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+b=\tilde{y}-m\tilde{x}\label{eq:Conover}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\tilde{x}$
+\end_inset
+
+ and 
+\begin_inset Formula $\tilde{y}$
+\end_inset
+
+ denote the medians of the time 
+\begin_inset Formula $\left(x\right)$
+\end_inset
+
+ and observed index 
+\begin_inset Formula $\left(y\right)$
+\end_inset
+
+ values, respectively 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Conover_method"
+literal "false"
+
+\end_inset
+
+.
+ According to GEE's documentation 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "sens_slope_doc"
+literal "false"
+
+\end_inset
+
+, there exists an implementation of Theil-Sen regression server-side called
+ 
+\begin_inset Formula $Reducer.sensSlope$
+\end_inset
+
+.
+ This function similarly computes the intercept via the median-based formulation
+ in equation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Conover"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The decision to employ a linear trend model using the Theil-Sen estimator
+ for slope and Conover method for intercept was justified primarily by the
+ relatively short temporal span of the dataset (
+\begin_inset Formula $21$
+\end_inset
+
+ years).
+ Over such brief periods, a linear approximation typically suffices to capture
+ dominant ecological or climatological trends.
+ However, it is acknowledged that longer-term processes may display non-linear
+ characteristics not fully captured by this approach.
+ Despite this limitation, the combined use of these robust statistical technique
+s provides a reliable framework for interpreting vegetation dynamics within
+ the scope and duration of this analysis.
+\end_layout
+
+\begin_layout Subsection
+Mann-Kendall Test
+\end_layout
+
+\begin_layout Standard
+The Mann-Kendall test is a nonparametric method for detecting the presence
+ and direction of a monotonic trend in a time series without assuming any
+ particular distribution for the data or a specific trend form 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Mann-Kendall,Mann-Kendall2"
+literal "false"
+
+\end_inset
+
+.
+ It operates by comparing each pair of observations in the series such that
+ for every pair 
+\begin_inset Formula $\left(x_{j},x_{k}\right)$
+\end_inset
+
+ with 
+\begin_inset Formula $j>k$
+\end_inset
+
+, the sign of their difference 
+\begin_inset Formula $\mathrm{sign}\left(x_{j}-x_{k}\right)$
+\end_inset
+
+ is recorded, and the sum of these signs forms the test statistic 
+\begin_inset Formula $S$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+S=\sum_{k=1}^{n-1}\sum_{j=k+1}^{n}\mathrm{sign}\left(x_{j}-x_{k}\right)\label{eq:MannKendallTestStatistic}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\mathrm{sign}\left(x_{j}-x_{k}\right)\in\left\{ -1,0,1\right\} $
+\end_inset
+
+.
+ Under the null hypothesis of no trend, every pair of observations 
+\begin_inset Formula $\left(x_{j},x_{k}\right)$
+\end_inset
+
+ is just as likely to increase as to decrease as time goes on.
+ There is no systematic upward or downward tendency.
+ In other words, the expectation of each pairwise comparisons is zero and
+ therefore 
+\begin_inset Formula $E\left[S\right]=0$
+\end_inset
+
+.
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Mann-Kendall2"
+literal "false"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+From 
+\begin_inset Formula $S$
+\end_inset
+
+, one derives Kendall’s 
+\begin_inset Formula $\tau$
+\end_inset
+
+, a normalised rank‐correlation coefficient ranging from 
+\begin_inset Formula $-1$
+\end_inset
+
+ (perfect downward trend) to 
+\begin_inset Formula $+1$
+\end_inset
+
+ (perfect upward trend).
+ To determine significance in a two‐tailed framework, the variance of 
+\begin_inset Formula $S$
+\end_inset
+
+ is used to standardise 
+\begin_inset Formula $S$
+\end_inset
+
+ into a 
+\begin_inset Formula $Z-$
+\end_inset
+
+score.
+ The resulting two‐tailed 
+\begin_inset Formula $p-$
+\end_inset
+
+value indicates the probability of obtaining an 
+\begin_inset Formula $S$
+\end_inset
+
+ at least as extreme as observed if no true trend exists.
+ For large samples, this significance is assessed through a normal approximation
+ or via exact critical values for smaller datasets.
+ To assess significance in a two‐tailed framework, the standardised test
+ statistic 
+\begin_inset Formula $Z$
+\end_inset
+
+ is computed from 
+\begin_inset Formula $S$
+\end_inset
+
+ and its variance:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathrm{Var}\left(S\right)=\frac{1}{18}\left[n\left(n-1\right)\left(2n+5\right)-\sum_{p-1}^{g}t_{p}\left(t_{p}-1\right)\left(2t_{p}+5\right)\right]\approx\frac{n\left(n-1\right)\left(2n+5\right)}{18}\label{eq:Variance}
+\end{equation}
+
+\end_inset
+
+such that 
+\begin_inset Formula $g$
+\end_inset
+
+ is the number of tied groups and 
+\begin_inset Formula $t_{p}$
+\end_inset
+
+ is the number of observations in the 
+\begin_inset Formula $p\mathrm{th}$
+\end_inset
+
+ group.
+ Since the data is continuous we can assume there are no tied groups, i.e.
+ 
+\begin_inset Formula $\sum_{p-1}^{g}t_{p}\left(t_{p}-1\right)\left(2t_{p}+5\right)=0$
+\end_inset
+
+.
+ The test statistic 
+\begin_inset Formula $Z$
+\end_inset
+
+ is:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+Z=\begin{cases}
+\frac{S-1}{\sqrt{\mathrm{Var}\left(S\right)}} & S>0\\
+0, & S=0\\
+\frac{S+1}{\sqrt{\mathrm{Var}\left(S\right)}} & S<0
+\end{cases}\label{eq:Z}
+\end{equation}
+
+\end_inset
+
+The two‐tailed 
+\begin_inset Formula $p-$
+\end_inset
+
+value is then obtained from the standard normal distribution as 
+\begin_inset Formula $p=2\left[1-\Phi\left(\left|Z\right|\right)\right]$
+\end_inset
+
+, where 
+\begin_inset Formula $\Phi$
+\end_inset
+
+ is the cumulative distribution function of the standard normal.
+ This 
+\begin_inset Formula $p-$
+\end_inset
+
+value represents the probability of observing a test statistic at least
+ as extreme as 
+\begin_inset Formula $Z$
+\end_inset
+
+ under the null hypothesis of no monotonic trend.
+\end_layout
+
+\begin_layout Standard
+When combined with Theil-Sen slope estimation, the Mann-Kendall test serves
+ as a robust two-step framework for trend characterisation.
+ First, Theil-Sen computes the median slope of all pairwise point combinations,
+ yielding an estimate of the rate of change that is resilient to outliers,
+ as discussed previously.
+ Once the slope and intercept (via the Conover method) have been obtained,
+ the Mann-Kendall test is applied directly to the processed time series.
+ This should confirm whether the detected slope reflects a statistically
+ significant monotonic trend or not.
+ Since 
+\begin_inset Formula $\mathrm{sign}\left(\tau\right)=\mathrm{sign}\left(\mathrm{slope}\right)$
+\end_inset
+
+, we can infer a greening trend (positive) or browning trend (negative).
+ The corresponding 
+\begin_inset Formula $p-$
+\end_inset
+
+value indicates the confidence with which one can reject the null hypothesis
+ of no trend.
+\end_layout
+
+\begin_layout Standard
+After fitting this robust linear model, the Mann-Kendall test verifies its
+ appropriateness: a significant test with constraints 
+\begin_inset Formula $\tau>0.2$
+\end_inset
+
+ and 
+\begin_inset Formula $p<0.05$
+\end_inset
+
+ confirms that the observed trajectory deviates sufficiently from random
+ variability to be considered a true trend.
+ In practice, this integrated approach provides both a quantitative slope
+ and intercept and a rigorous statistical test, ensuring that our conclusions
+ about vegetation greening or browning over the 
+\begin_inset Formula $20-$
+\end_inset
+
+year period are both robust and reproducible.
+ Code was inspired by package 
+\begin_inset Formula $\mathtt{pymannkendall}$
+\end_inset
+
+ used in the original article 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "pymannkendall"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Relative Change
+\end_layout
+
+\begin_layout Standard
+From the Theil-Sen regression we get the slope and intercept for each pixel,
+ and hence can calculate the relative change for the given time period as:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Delta_{\mathrm{band}}=\frac{\mathrm{slope}\times\left(\mathrm{\mathbf{len}}\left(\mathrm{time\;series}\right)-1\right)}{\mathrm{intercept}-\mathrm{slope}\times\mathrm{\mathbf{len}\left(truncated\;points\right)}}\label{eq:relative-change}
+\end{equation}
+
+\end_inset
+
+In theory, removing seasonality truncates the time series due to the moving
+ average window.
+ To prevent division by 
+\begin_inset Formula $0$
+\end_inset
+
+, all numerator values in 
+\begin_inset Formula $\left[-10^{-6},10^{-6}\right]$
+\end_inset
+
+.
+ Pixels exhibiting EVI changes outside the range of 
+\begin_inset Formula $-200\%$
+\end_inset
+
+ to 
+\begin_inset Formula $+200\%$
+\end_inset
+
+ were excluded from the analysis , as such extreme values are likely artifacts
+ resulting from very low initial EVI values, often associated with water
+ or ice, rather than true vegetation dynamics.
+ Although, for visualisation purposes in all pixels these remain, but clamped
+ to 
+\begin_inset Formula $\pm200\%$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Section
+Results
+\end_layout
+
+\begin_layout Standard
+Upon completing the time-series processing for every pixel within the region
+ of interest, the resulting relative change values were visualised by overlaying
+ them onto OpenStreetMap.
+ To observe relevant changes, the mapped values were clipped to a range
+ of 
+\begin_inset Formula $-10\%$
+\end_inset
+
+ to 
+\begin_inset Formula $+60\%$
+\end_inset
+
+ before rendering.
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/EVI_change_all_roi.png
+	scale 24
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative EVI Change for MODIS in the Region of Interest Clipped to 
+\begin_inset Formula $\left[-10\%,60\%\right]$
+\end_inset
+
+ for All Pixels
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Relative-EVI-Change-2020"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+By adhering to the workflow depicted in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Workflow"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ and leveraging a fully server-side implementation, we successfully reproduced
+ the characteristic greening strip along the Pacific slope of Peru and northern
+ Chile.
+ Similarly, regions with pronounced browning were also detected in northern
+ Peru.
+ The pixel-wise relative EVI change data was exported via the GEE API to
+ the online platform as a Google Asset, where the greening strip was delineated
+ as an 
+\begin_inset Formula $\mathtt{ee.Geometry}$
+\end_inset
+
+ polygon.
+ 
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/GreeningStrip.png
+	scale 24
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Greening Strip identified in pink
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This geometry was then exported as a KMZ file, to enable rigorous statistical
+ comparisons of vegetation trends inside versus outside the defined greening
+ strip.
+ Mapping only the statisitcally significant pixels (by the Mann-Kendall
+ test), we get the following map:
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/ss_EVI_change.png
+	scale 24
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative EVI Change for MODIS in the Region of Interest Clipped to 
+\begin_inset Formula $\left[-10\%,60\%\right]$
+\end_inset
+
+ for Satistically Significant Pixels
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Although the subset of statistically significant pixels is markedly smaller
+ than the total pixel population, it mostly preserves the integrity of the
+ greening strip.
+ Overall, compared to the original article, it appears there are less of
+ these pixels.
+ 
+\end_layout
+
+\begin_layout Subsection
+Subregions
+\end_layout
+
+\begin_layout Standard
+Furthermore, mirroring the original article, we can delimit subregions centered
+ on key urban and hydrologically significant areas.
+ Namely Lima, Arequipa, Trujillo, and Nazca, to examine the vegetation dynamics
+ within the greening strip.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/Trujillo.png
+	scale 16
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Trujillo (Peru)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Lima.png
+	scale 22
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Lima (Peru)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Nazca.png
+	scale 22
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Nazca (Peru)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Arequipa.png
+	scale 21
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Arequipa (Peru)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Arequipa"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/NorthernChile1.png
+	scale 13
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Arica (Chile)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/NorthernChile2.png
+	scale 12
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Pica (Chile)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Regional Vegetation Dynamics in Trujillo, Lima, Arequipa, Nazca, Arica and
+ Pica
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the figures above, solid outlines with arrows and labels indicate urban
+ areas, dashed outlines denote mines and quarries, solid and unlabeled outlines
+ correspond to agricultural zones and solid circles denote glaciers.
+ Unmarked large dark green coastal regions and smaller red polygons, both
+ associated with agricultural and human activity, were excluded from the
+ greening strip.
+\end_layout
+
+\begin_layout Standard
+Greening intensity increases progressively southward from Lima.
+ Former or active mining sites may also exhibit apparent greening, either
+ through abandonment or water diversion practices that introduce surface
+ moisture.
+ Coastal greening lies outside the primary geographic extent of the greening
+ strip and was therefore excluded from our analysis.
+ The Lomas hills can be found from central Peru to north Chile.
+ On the map, red patches correspond to urban areas, red and green lines
+ indicate roadways and rivers, respectively.
+ In figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Arequipa"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ the brightest red patch is the Majes irrigation project 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Article"
+literal "false"
+
+\end_inset
+
+.
+ Recent changes in irrigation levels and crop quantity contributed to a
+ pronounced browning region.
+ While in the original article the area with most greening was between Arequipa
+ and Moquegua, in these results the most greening can be observed close
+ to Ica and Nazca.
+\end_layout
+
+\begin_layout Standard
+In addition, pronounced greening is also evident in the coastal Lomas of
+ Peru and Chile.
+ Lomas are fog‐dependent hill ecosystems that support highly endemic plant
+ communities sustained by moisture from coastal fog (locally called 
+\emph on
+garúa
+\emph default
+) 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Garua"
+literal "false"
+
+\end_inset
+
+.
+ These hills, which extend along the Pacific deserts between roughly 
+\begin_inset Formula $5\text{\textdegree S}$
+\end_inset
+
+ and 
+\begin_inset Formula $30\text{\textdegree S}$
+\end_inset
+
+, exhibit ecological dynamics governed by unique micro‐climatic conditions
+ rather than direct human influence.
+ Consequently, despite their striking greening, the Lomas were excluded
+ from the defined greening strip due to their geographic separation and
+ distinct climatic drivers 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Article"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Lomas.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Lomas Location 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Lomas"
+literal "false"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In contrast, the broader coastal desert below 
+\begin_inset Formula $1100\mathrm{m}$
+\end_inset
+
+ demonstrates vegetation changes clearly linked to anthropogenic activities.
+ Here, greening hotspots correspond to agricultural expansion, while browning
+ hotspots are associated with urbanisation, mining operations, landslides,
+ and farmland abandonment.
+ These human‐driven land changes underscore the importance of differentiating
+ natural ecological phenomena from direct anthropogenic impacts 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Article"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Statistically Significant Subregions
+\end_layout
+
+\begin_layout Standard
+Considering only statistically significant pixels:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Trujillo_ss.png
+	scale 11
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Trujillo (Peru)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Lima_ss.png
+	scale 11
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Lima (Peru)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Lima(Peru)_ss"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Nazca_ss.png
+	scale 11
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Nazca (Peru)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Arequipa_ss.png
+	scale 11
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Arequipa (Peru)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/NorthernChile_ss.png
+	scale 11
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Arica (Chile)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Pica_ss.png
+	scale 11
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Pica (Chile)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Pica(Chile)_ss"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Regional Vegetation Dynamics for Statistically Significant Pixels only
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The greening strip made up most of the statistically significant pixels,
+ while also preserving most of the coastline in the region of interest.
+ Some gaps in the greening strip can be seen near Lima (figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Lima(Peru)_ss"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) and Pica (figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Pica(Chile)_ss"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsection
+Relative Change Histograms for Köppen-Geiger Climate Zones
+\end_layout
+
+\begin_layout Standard
+To investigate the relationship between the observed greening trend and
+ Köppen-Geiger climate zones, we overlaid the spatial extents of three relevant
+ zones: cold arid steppe (BSk), cold arid desert (BWk), and hot arid desert
+ (BWh), onto both the region of interest and the delineated greening strip
+ (GS).
+ Hence defining seven regions: BSk, BWk, BWh (inside and oustide the GS)
+ and GS.
+ Investigation was conducted in two methods: EVI pixel distributions inside
+ and outside GS, and cross-correlation between regions.
+\end_layout
+
+\begin_layout Standard
+To characterise the distribution of relative EVI change for statistically
+ significant pixels, we generated histograms across different Köppen-Geiger
+ climate zones BSk, BWk and BWh, inside and outside the GS.
+ For this we used the GEE catalogue to define the KG Climate Zone polygons,
+ and found the intersection between the GS.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/BSk_inside_outside_gs.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Iniside (Blue) and Outside (Red) Greening Strip (Green) BSk Climate Zone
+ Geometry
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+However, computing these histograms at the native 
+\begin_inset Formula $232\mathrm{m}$
+\end_inset
+
+ resolution proved to be too computationally expensive.
+ To address this, we increased the analysis scale by a factor of 
+\begin_inset Formula $20$
+\end_inset
+
+ when sampling for the histogram, so that each new pixel corresponded to
+ a block of native pixels approximately 
+\begin_inset Formula $232m\times20\;\left(\approx4.6\mathrm{km}\right)$
+\end_inset
+
+ on a side, effectively sampling at a coarser spatial resolution.
+ This spatial aggregation reduced the total number of samples and allowed
+ for server-side histogram computation, while still preserving the overall
+ shape of the relative EVI change distribution.
+ Hence, for the distribution of the relative EVI change for statistically
+ significant pixels, we binned them for every 
+\begin_inset Formula $5\%$
+\end_inset
+
+ change:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/oGS_BSk_dist.png
+	scale 27
+
+\end_inset
+
+
+\begin_inset Graphics
+	filename Images/GS_BSk_dist.png
+	scale 27
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+BSk (Cold Arid Steppe)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/oGS_BWh_dist.png
+	scale 27
+
+\end_inset
+
+
+\begin_inset Graphics
+	filename Images/GS_BWh_dist.png
+	scale 27
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+BWh (Hot Arid Desert)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/oGS_BWk_dist.png
+	scale 27
+
+\end_inset
+
+
+\begin_inset Graphics
+	filename Images/GS_BWk_dist.png
+	scale 27
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+BWk (Cold Arid Desert)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative EVI Change Density Distribution Köppen-Geiger Climate Zones
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Relative-EVI-Change-distributions"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the subset of pixels meeting our statistical significance criteria (Kendall’s
+ 
+\begin_inset Formula $\tau>0.2$
+\end_inset
+
+, 
+\begin_inset Formula $p<0.05$
+\end_inset
+
+), we observed exclusively positive trends in EVI.
+ Thus, no pixels exhibited statistically significant negative slopes.
+\end_layout
+
+\begin_layout Standard
+Across all three climate zones, the histograms reveal a clear shift toward
+ higher relative EVI change inside the greening strip compared to areas
+ outside it, which was expected.
+ Outside the strip, greening values are generally low and tightly clustered,
+ indicating small vegetation increases.
+ Inside the strip, distributions broaden and shift to the right.
+ This reflects larger average greening and higher variance of EVI-change
+ values.
+\end_layout
+
+\begin_layout Standard
+In the BSk (Cold Arid Steppe) zone, pixels outside the strip are concentrated
+ in the 
+\begin_inset Formula $0-25\%$
+\end_inset
+
+ range, with the highest peak between 
+\begin_inset Formula $5-10\%$
+\end_inset
+
+.
+ Only a few pixels reach beyond 
+\begin_inset Formula $50\%$
+\end_inset
+
+.
+ This suggests that most of the cold steppe experiences only minimal increases
+ in vegetation, excluding the greening strip.
+ By contrast, BSk pixels within the GS exhibit a pronounced mode around
+ 
+\begin_inset Formula $15-30\%$
+\end_inset
+
+ and a long tail extending beyond 
+\begin_inset Formula $175\%$
+\end_inset
+
+, indicating stronger and more varied greening responses.
+\end_layout
+
+\begin_layout Standard
+For the BWh (Hot Arid Desert) region, the histogram outside the strip again
+ shows most greening below 
+\begin_inset Formula $25\%$
+\end_inset
+
+ with a similar highest peak in the range 
+\begin_inset Formula $5-10\%$
+\end_inset
+
+ but smaller.
+ The histogram tapers off gradually up to 
+\begin_inset Formula $200\%$
+\end_inset
+
+.
+ This pattern reflects sparse, incremental greening in these hot desert
+ areas.
+ Contrasting from the other climate zones, the distribution inside the strip
+ is very similar to outside.
+ Inside the strip, the distribution is slightly shifted to the right by
+ 
+\begin_inset Formula $5\%$
+\end_inset
+
+ EVI changed and has a lower variance tapering off at 
+\begin_inset Formula $130\%$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In the BWk (Cold Arid Desert) zone, the contrast is most pronounced.
+ Outside the strip, nearly all pixels register changes under 
+\begin_inset Formula $10\%$
+\end_inset
+
+, indicating virtually no greening.
+ Inside the strip, however, the histogram shows a primary mode at 
+\begin_inset Formula $5-20\%$
+\end_inset
+
+ and a substantial right tail reaching up to 
+\begin_inset Formula $200\%$
+\end_inset
+
+.
+ Thus, cold desert areas within the greening strip not only experience more
+ pronounced vegetation increases but also display a wide range of response
+ intensities.
+ These patterns collectively confirm that the greening strip is a distinct
+ phenomenon, exhibiting stronger and more heterogeneous greening across
+ multiple Köppen-Geiger climate zones.
+\end_layout
+
+\begin_layout Subsection
+Cross-Correlation Between Climate Zones
+\end_layout
+
+\begin_layout Standard
+To calculate the cross-correlation we use the following formula:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\hat{\rho}_{i,j}=\frac{\sum_{t=1}^{N}\left[\left(X_{i}^{t}-\overline{X}_{i}\right)\left(X_{j}^{t}-\overline{X}_{j}\right)\right]}{\sqrt{\sum_{t=1}^{N}\left(X_{i}-\overline{X}_{i}\right)^{2}\sum_{t=1}^{N}\left(X_{j}-\overline{X}_{j}\right)^{2}}}\label{eq:Cross-correlation}
+\end{equation}
+
+\end_inset
+
+such that 
+\begin_inset Formula $\left\{ X_{i}\right\} $
+\end_inset
+
+ and 
+\begin_inset Formula $\left\{ X_{j}\right\} $
+\end_inset
+
+ are the two time series to be compared 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "CrossCorr"
+literal "false"
+
+\end_inset
+
+.
+ To apply this we find the spatial mean of the pixels within each region
+ of interest.
+ Spatial means are more computationally expensive than temporal means, due
+ to the quantity of available pixels vs the quantity of available points
+ temporally.
+ Hence, to mitigate this we sample from each region and then compute their
+ cross-correlations.
+ Similarly to the method used before for the histogram construction, a histogram
+ was calculated per image in the image collection
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="7" columns="7">
+<features booktabs="true" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BWk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BSk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BWh
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BWk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BSk
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BWh
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.552$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.716$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.752$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.848$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.711$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.762$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BWk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.534$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.765$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.711$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.783$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.654$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BSk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.741$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.812$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.661$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.768$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.887$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.989$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.969$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BWh
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.847$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.873$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GS_BWk
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.940$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Cross-Correlations from Sampled Mean EVI 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The table above quantifies the correlations among the relative EVI change
+ distributions illustrated in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Relative-EVI-Change-distributions"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ The greening strip segments in the cold arid desert (GS_BWk) and cold arid
+ steppe (GS_BSk) exhibit a stronger mutual correlation than either zone
+ does with its respective climate zone outside the GS.
+ This pattern suggests that the greening phenomenon transcends the traditional
+ Köppen–Geiger boundaries or, alternatively, that these climate categories
+ may require revision to reflect ongoing environmental shifts.
+ Such a revision would conflict with Beck 
+\emph on
+et al.
+\emph default
+’s projection that these zones will remain stable for the next century 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "KG-prediction"
+literal "false"
+
+\end_inset
+
+.
+ The exceptionally high correlation between the overall greening strip and
+ its BWk and BSk subsections is expected, given that the majority of the
+ strip’s area lies within the cold arid desert and steppe classifications.
+\end_layout
+
+\begin_layout Section
+Discussion
+\end_layout
+
+\begin_layout Standard
+Along the Pacific slope, extending from the north hot desert to the south
+ temperate zone 
+\begin_inset Formula $\left(2500-3500\mathrm{m}\right)$
+\end_inset
+
+ we can observe a continuous greening strip.
+ Over the 
+\begin_inset Formula $21-$
+\end_inset
+
+year study period, this band exhibits a consistently increasing EVI trend,
+ representing a novel regional phenomenon.
+ While these results demonstrate that arid natural vegetation has undergone
+ measurable change, they do not reveal the specific species composition
+ nor the relative abundance shifts within these communities.
+\end_layout
+
+\begin_layout Standard
+The start date choice for this type of analyses influences the results obtained.
+ Subdividing the two decade record into shorter intervals for example 
+\begin_inset Formula $5$
+\end_inset
+
+ or 
+\begin_inset Formula $10-$
+\end_inset
+
+year periods produces different trend estimates.
+ This demonstrates the sensitivity of linear analyses to the choice of start
+ and end dates.
+ Furthermore, if the initial year coincides with an anomalously low vegetation
+ phase, such as a dry phase of the El Niño cycle, the calculated trend may
+ overstate long-term change.
+ Moreover, given that satellite observations date back only to the 
+\begin_inset Formula $1970$
+\end_inset
+
+s, it remains unclear whether the observed 
+\begin_inset Formula $20-$
+\end_inset
+
+year greening represents a transient fluctuation within longer climatic
+ cycles or a sustained response to recent anthropogenic trends.
+ To resolve this ambiguity, complementary datasets (e.g.
+ dendrochronological records or historical aerial imagery) will be necessary
+ for evaluating vegetation dynamics over multi-decadal to centennial scales.
+\end_layout
+
+\begin_layout Standard
+Understanding the drivers of this elevationally ascending greening strip
+ poses a further challenge.
+ Intuitively, one would expect plant productivity to diminish with altitude
+ and latitude, as lower temperatures at higher elevations impose a major
+ constraint on photosynthesis.
+ The greening intensifying southward and upward suggest a complex interplay
+ of climatic, edaphic, and possibly anthropogenic factors are at play.
+ This combination warrants field studies and further high-resolution environment
+al monitoring, to elucidate the mechanisms underlying this counterintuitive
+ vegetation response.
+\end_layout
+
+\begin_layout Standard
+Elevated atmospheric 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ concentrations enhance photosynthetic efficiency by increasing the rate
+ of carbon assimilation and improving water‐use efficiency in plants.
+ This “
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ fertilisation” effect often results in greater leaf area and biomass accumulati
+on, manifesting as increased vegetation greenness in satellite‐derived indices
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "CO2-fertilisation"
+literal "false"
+
+\end_inset
+
+.
+ Consequently, regions experiencing rising 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ levels may exhibit a detectable greening trend potentially related to changes
+ in temperature and precipitation.
+ However, as mentioned previously such greening is not necessarily beneficial.
+ The newly proliferating vegetation may consist of non-endemic or invasive
+ species, potentially displacing native flora, altering habitat structure,
+ and disrupting existing ecosystem functions.
+\end_layout
+
+\begin_layout Standard
+Hence, to analyse whether this phenomenon is related to metereological trends
+ we consider precipitation levels from 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Precipitation"
+literal "false"
+
+\end_inset
+
+, sea surface temperature (SST) from 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "SST"
+literal "false"
+
+\end_inset
+
+ and 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ concentration from 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "CO2"
+literal "false"
+
+\end_inset
+
+ for the same time period.
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Precipitation.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Precipitation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/STT.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Sea Surface Temperature
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/CO2.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ Concentration
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Precipitation, Sea Surface Temperature and 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ Concentration with mean EVI in the GS for 
+\begin_inset Formula $2000$
+\end_inset
+
+ to 
+\begin_inset Formula $2020$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Both precipitation and global 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ levels appear to have increased in the last two decades.
+ These two factors would contribute to a greening trend.
+ Sea surface temperature appears to not have any relation with the overall
+ mean EVI trend in the GS.
+ Nevertheless, the location of the peaks in EVI overlaps with the peaks
+ in SST, which implies the seasonal component removal was not fully successful.
+ Consider also that precipitation is assumed to have an effect lag of one
+ month, while SST and 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ are assumed to have a 
+\begin_inset Formula $12$
+\end_inset
+
+ month delay.
+\end_layout
+
+\begin_layout Section
+Extensions
+\end_layout
+
+\begin_layout Standard
+By adopting a fully server-side implementation, we achieved substantial
+ performance gains while eliminating the need for local high-end hardware.
+ To automatise the workflow illustrated in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Workflow"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, we developed the Python package 
+\begin_inset Formula $\mathtt{khloros}$
+\end_inset
+
+.
+ This library exposes individual functions corresponding to each analysis
+ step, as well as a comprehensive 
+\begin_inset Formula $\mathtt{processing\_pipeline}$
+\end_inset
+
+ routine.
+ When invoked, 
+\begin_inset Formula $\mathtt{processing\_pipeline}$
+\end_inset
+
+ returns: an 
+\begin_inset Formula $\mathtt{ee.Image}$
+\end_inset
+
+ of relative change for all pixels, an 
+\begin_inset Formula $\mathtt{ee.Image}$
+\end_inset
+
+ of only the statistically significant pixels (via the Mann–Kendall test),
+ and the complete processed time-series as an 
+\begin_inset Formula $\mathtt{ee.ImageCollection}$
+\end_inset
+
+.
+ An 
+\begin_inset Formula $\mathtt{ee.Image}$
+\end_inset
+
+ is a server-side object from GEE that represents a raster dataset.
+ Essentially a grid of pixel values comprising one or more bands (e.g.
+ EVI).
+ Each 
+\begin_inset Formula $\mathtt{ee.Image}$
+\end_inset
+
+ carries metadata about its spatial projection, resolution, temporal extent,
+ and measurement units.
+ Because it lives and is processed within GEE’s cloud infrastructure, you
+ can apply map-algebra, reducers, and filters directly to an 
+\begin_inset Formula $\mathtt{ee.Image}$
+\end_inset
+
+ without downloading the raw data, enabling efficient computations over
+ large geographic areas.
+\end_layout
+
+\begin_layout Standard
+The 
+\begin_inset Formula $\mathtt{khloros}$
+\end_inset
+
+ package can occasionally encounter stability issues due to inherent GEE
+ constraints, such as enforced execution time limits, quotas on processed
+ pixels, and maximum script runtimes, which may lead to “computation timed
+ out” errors.
+ Fortunately, GEE employs intelligent caching of intermediate results, so
+ simply retrying a failed request often succeeds, particularly if you first
+ execute the workflow at a coarser resolution.
+ You can then progressively increase spatial detail in incremental steps,
+ allowing cached operations to accelerate each subsequent run and reducing
+ the likelihood of timeouts when operating at full resolution.
+\end_layout
+
+\begin_layout Standard
+The package is designed for maximum flexibility, allowing users to tailor
+ analyses to specific research needs.
+ By default, the pipeline processes the EVI band, but users can seamlessly
+ substitute for example by NDVI specifying the desired band when initialising
+ the workflow.
+ The temporal window is equally configurable via start and end date parameters,
+ supporting investigations of custom periods beyond the default 
+\begin_inset Formula $2000-2020$
+\end_inset
+
+ range.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/NDVI.png
+	scale 44
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative NDVI Change for MODIS in the Region of Interest Clipped to 
+\begin_inset Formula $\left[-10\%,60\%\right]$
+\end_inset
+
+ for All Pixels with pixels beyond 
+\begin_inset Formula $\pm200\%$
+\end_inset
+
+ masked
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/2000-2024.png
+	scale 44
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative EVI Change for MODIS in the Region of Interest Clipped to 
+\begin_inset Formula $\left[-10\%,60\%\right]$
+\end_inset
+
+ for 
+\begin_inset Formula $2000-2024$
+\end_inset
+
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:2024"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The greening strip seems less pronounced in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:2024"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ than for the analysis between 
+\begin_inset Formula $2000$
+\end_inset
+
+ and 
+\begin_inset Formula $2020$
+\end_inset
+
+.
+ Albeit still observable, especially around Arequipa where it was most visible
+ in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Relative-EVI-Change-2020"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename Images/Arequipa2024.png
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Relative EVI Change in Arequipa Clipped to 
+\begin_inset Formula $\left[-10\%,60\%\right]$
+\end_inset
+
+ for 
+\begin_inset Formula $2000-2024$
+\end_inset
+
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Note that pixels with a change beyond 
+\begin_inset Formula $\pm200\%$
+\end_inset
+
+ were masked as these were considered unnatural dynamics, probably due to
+ faulty data (e.g.
+ clouds).
+ For this time period, it looks like this region became greener, i.e.
+ the relative EVI change increased compared to 
+\begin_inset Formula $2000-2020$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+While the package architecture could accommodate alternative sensors such
+ as Landsat or Sentinel
+\begin_inset Formula $-2$
+\end_inset
+
+, each presents its own challenges.
+ Landsat data requires inter-mission harmonisation across nine satellite
+ generations before reliable time series analysis.
+ Sentinel
+\begin_inset Formula $-2$
+\end_inset
+
+’s high resolution 
+\begin_inset Formula $\left(10\mathrm{m}\right)$
+\end_inset
+
+, although advantageous for fine-scale studies, substantially increases
+ computational load.
+ Nonetheless, in theory these options remain accessible within 
+\begin_inset Formula $\mathtt{khloros}$
+\end_inset
+
+, with satellite selection and preprocessing steps abstracted behind simple
+ function arguments.
+\end_layout
+
+\begin_layout Section
+Conclusion
+\end_layout
+
+\begin_layout Standard
+In summary, this project set out to replicate and extend the findings of
+ Lepage 
+\emph on
+et al.
+\emph default
+'s article “Greening and Browning Trends on the Pacific Slope of Peru and
+ Northern Chile”.
+ For this a rigorous review of the literature and contextual background
+ on vegetation indices, climate classifications, and remote sensing methods
+ was carried out.
+ Drawing on established studies in China, Peru, and India, as well as the
+ Köppen-Geiger framework, we constructed a methodological pipeline.
+ This pipeline was conducted entirely server-side in Google Earth Engine.
+ It mirrored the original workflow for data cleaning, seasonal decomposition,
+ smoothing (Whittaker and Savitzky–Golay), envelope fitting, and robust
+ trend estimation (Theil–Sen and Conover).
+\end_layout
+
+\begin_layout Standard
+Our analysis of the MODIS 
+\begin_inset Formula $MOD13Q1.061$
+\end_inset
+
+ EVI time series 
+\begin_inset Formula $\left(2000–2020\right)$
+\end_inset
+
+ reproduced the characteristic greening strip along the Pacific slope of
+ Peru and northern Chile.
+ Furthermore, its statistical significance was confirmed via the Mann-Kendall
+ test, and demonstrated its coherence across multiple Köppen-Geiger zones.
+ We observed no statistically significant browning pixels, and our climate
+ zone intersections revealed stronger correlations inside the strip than
+ in comparable outside areas, underscoring the novelty of this regional
+ phenomenon.
+ Additional qualitative assessments highlighted distinct greening in the
+ coastal Lomas and human-driven land-cover changes along the lower desert
+ corridor.
+\end_layout
+
+\begin_layout Standard
+To facilitate reproducibility and future investigations, we implemented
+ the entire workflow in a custom Python package 
+\begin_inset Formula $\mathtt{khloros}$
+\end_inset
+
+ which leverages GEE’s server-side functions to eliminate local hardware
+ constraints and accelerate computation.
+ The package offers flexible band selection (EVI and NDVI), customisable
+ temporal windows, and modular access to each processing step, while also
+ accommodating larger-scale or higher-resolution sensors with appropriate
+ preprocessing.
+\end_layout
+
+\begin_layout Standard
+Overall, this work not only validates the original study’s conclusions but
+ also provides a scalable, open-source framework for monitoring vegetation
+ dynamics in data-scarce, ecologically sensitive regions.
+ By combining a thorough literature and background review with a robust,
+ cloud-based implementation, both ecological insights and practical tools
+ to support ongoing research into climate-driven vegetation change were
+ delivered.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+btprint "btPrintCited"
+bibfiles "DIS_proj"
+options "plain"
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

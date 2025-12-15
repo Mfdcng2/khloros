@@ -1,0 +1,510 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>khloros module reference &mdash; khloros 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Quickstart" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            khloros
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Installation &amp; Quickstart</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Modules</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">khloros module reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.calc_weights_server"><code class="docutils literal notranslate"><span class="pre">calc_weights_server()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.cleaning_collection"><code class="docutils literal notranslate"><span class="pre">cleaning_collection()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.colour_map"><code class="docutils literal notranslate"><span class="pre">colour_map()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.compute_climate_mean_collection"><code class="docutils literal notranslate"><span class="pre">compute_climate_mean_collection()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.compute_cross_correlation"><code class="docutils literal notranslate"><span class="pre">compute_cross_correlation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.difference_between_clean_smooth_server"><code class="docutils literal notranslate"><span class="pre">difference_between_clean_smooth_server()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.ee_savgol_coeffs"><code class="docutils literal notranslate"><span class="pre">ee_savgol_coeffs()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.export_map_to_gee"><code class="docutils literal notranslate"><span class="pre">export_map_to_gee()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.get_KG_outside_GS"><code class="docutils literal notranslate"><span class="pre">get_KG_outside_GS()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.get_KG_polygons"><code class="docutils literal notranslate"><span class="pre">get_KG_polygons()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.get_collection"><code class="docutils literal notranslate"><span class="pre">get_collection()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.get_distribution"><code class="docutils literal notranslate"><span class="pre">get_distribution()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.get_maximum_clean_smooth_server"><code class="docutils literal notranslate"><span class="pre">get_maximum_clean_smooth_server()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.get_roi_from_kmz"><code class="docutils literal notranslate"><span class="pre">get_roi_from_kmz()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.histogram_sampling_mean_collection"><code class="docutils literal notranslate"><span class="pre">histogram_sampling_mean_collection()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.initialise_ee"><code class="docutils literal notranslate"><span class="pre">initialise_ee()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.interpolate_missing_points"><code class="docutils literal notranslate"><span class="pre">interpolate_missing_points()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.iterative_savgol_smoothing"><code class="docutils literal notranslate"><span class="pre">iterative_savgol_smoothing()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.mann_kendall_test"><code class="docutils literal notranslate"><span class="pre">mann_kendall_test()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.plot_two_collections_dual_axes"><code class="docutils literal notranslate"><span class="pre">plot_two_collections_dual_axes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.processing_pipeline"><code class="docutils literal notranslate"><span class="pre">processing_pipeline()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.relative_evi_change"><code class="docutils literal notranslate"><span class="pre">relative_evi_change()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.remove_seasonal_component"><code class="docutils literal notranslate"><span class="pre">remove_seasonal_component()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.theil_sen_conover"><code class="docutils literal notranslate"><span class="pre">theil_sen_conover()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#khloros.khloros.whittaker_smoothing"><code class="docutils literal notranslate"><span class="pre">whittaker_smoothing()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">khloros</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">khloros module reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/khloros.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-khloros.khloros">
+<span id="khloros-module-reference"></span><h1>khloros module reference<a class="headerlink" href="#module-khloros.khloros" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.calc_weights_server">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">calc_weights_server</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">difference_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#calc_weights_server"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.calc_weights_server" title="Link to this definition"></a></dt>
+<dd><p>Converts differences to weights in [0,1], where positive differences get weight=1,
+and negative differences get weight = (d_max - <a href="#id1"><span class="problematic" id="id2">|diff|</span></a>)/d_max.</p>
+<p>Parameters:
+- difference_collection (ee.ImageCollection): an image collection of differences between</p>
+<blockquote>
+<div><p>smoothed and deseasonalised collections</p>
+</div></blockquote>
+<ul class="simple">
+<li><p>d_max (ee.Number): the maximum difference value.</p></li>
+<li><p>valid_mask (ee.Image): optional mask to apply to all outputs</p></li>
+</ul>
+<p>Returns:
+- ee.ImageCollection of weights with timestamps preserved</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.cleaning_collection">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">cleaning_collection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.293</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#cleaning_collection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.cleaning_collection" title="Link to this definition"></a></dt>
+<dd><p>Masks out pixels with fewer 29.3% valid points in time series (threshold for Theil-Sen estimation).
+Returns both the cleaned collection and the mask for downstream use.</p>
+<p>Parameters:
+- collection (ee.ImageCollection): the collection to clean.
+- threshold (float): the fraction of valid observations required (default is 0.293).</p>
+<p>Returns:
+- ee.ImageCollection: The cleaned collection with invalid pixels masked out.
+- ee.Image: A mask image indicating valid pixels.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.colour_map">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">colour_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">change_image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EVI'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#colour_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.colour_map" title="Link to this definition"></a></dt>
+<dd><p>Creates an interactive colour map of the change in band (percentage) in the region of interest, clamped to min and max values.</p>
+<p>Parameters:
+- change_image (ee.Image): Image with the change in the specified band.
+- roi (ee.Geometry): Region of interest to display the map.
+- min (float): Minimum value for the colour scale.
+- max (float): Maximum value for the colour scale.
+- band (str): Name of the band to visualise (default is ‘EVI’).</p>
+<p>Returns:
+- folium.Map: An interactive map with the specified band visualized.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.compute_climate_mean_collection">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">compute_climate_mean_collection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">climate_drive</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2020</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#compute_climate_mean_collection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.compute_climate_mean_collection" title="Link to this definition"></a></dt>
+<dd><p>Creates an ImageCollection of 1-pixel images representing the mean value
+of the specified climate driver over a geometry, matching dates of the input collection.</p>
+<p>Parameters:
+- image_collection (ee.ImageCollection): Input images with dates.
+- climate_drive (str): ‘precipitation’, ‘sst’, or ‘co2’.
+- geometry (ee.Geometry, optional): Region to compute mean over (required for precipitation and sst).
+- start_year (int): Start year for the climate data (default is 2000).
+- end_year (int): End year for the climate data (default is 2020).</p>
+<p>Returns:
+- ee.ImageCollection: Collection of images with mean climate values.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.compute_cross_correlation">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">compute_cross_correlation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#compute_cross_correlation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.compute_cross_correlation" title="Link to this definition"></a></dt>
+<dd><p>Compute the cross-correlation coefficient between two aligned 1-pixel ImageCollections.
+Automatically uses the first band in each image.</p>
+<p>Parameters:
+- col1 (ee.ImageCollection): First ImageCollection.
+- col2 (ee.ImageCollection): Second ImageCollection.</p>
+<p>Returns:
+- ee.Number: The cross-correlation coefficient.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.difference_between_clean_smooth_server">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">difference_between_clean_smooth_server</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deseasonal_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">whittaker_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#difference_between_clean_smooth_server"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.difference_between_clean_smooth_server" title="Link to this definition"></a></dt>
+<dd><p>Computes absolute differences between two collections and finds their max difference.</p>
+<p>Parameters:
+- deseasonal_collection (ee.ImageCollection): Image collection of deseasonalised images
+- whittaker_collection (ee.ImageCollection): Image collection of smoothed images
+- geometry (ee.Geometry): region over which to reduce
+- valid_mask (ee.Image): optional mask to apply to all outputs</p>
+<p>Returns:
+- ee.ImageCollection of <a href="#id3"><span class="problematic" id="id4">|whittaker - deseasonal|</span></a> images.
+- ee.Number of the maximum difference over the region.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.ee_savgol_coeffs">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">ee_savgol_coeffs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polyorder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#ee_savgol_coeffs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.ee_savgol_coeffs" title="Link to this definition"></a></dt>
+<dd><p>Computes Savitzky-Golay filter coefficients. This function replicates the core logic
+of scipy.signal.savgol_coeffs using ee.Array and ee.Matrix objects to perform
+the least-squares polynomial fit.</p>
+<p>Parameters:
+- window_length (int): The length of the filter window. Must be an odd integer
+- polyorder (int): The order of the polynomial to fit</p>
+<p>Returns:
+- ee.Array: A 1D array of the Savitzky-Golay coefficients</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.export_map_to_gee">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">export_map_to_gee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">asset_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#export_map_to_gee"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.export_map_to_gee" title="Link to this definition"></a></dt>
+<dd><p>Exports an image as tiles to Google Earth Engine Asset.</p>
+<p>Parameters:
+- image (ee.Image): The image to export.
+- roi (ee.Geometry): The region to export.
+- asset_folder (str): The folder in GEE Assets where the tiles will be stored.
+- dx (float): The width of each tile in degrees (default is 1.0).
+- dy (float): The height of each tile in degrees (default is 1.0).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.get_KG_outside_GS">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">get_KG_outside_GS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">roi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">GS</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#get_KG_outside_GS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.get_KG_outside_GS" title="Link to this definition"></a></dt>
+<dd><p>Returns polygons representing the Köppen-Geiger climate zone of choice subtracted by
+the polygon of the Greening Strip (GS).</p>
+<p>Parameters:
+- roi (ee.Geometry): Region of interest to clip the Köppen-Geiger polygon.
+- GS (ee.Geometry): Polygon of the Greening Strip.
+- code (int): Code for Köppen-Geiger zone to use. Default is 5 (BSk).</p>
+<p>Returns:
+- ee.Geometry: Polygon representing the specified Köppen-Geiger climate zone outside the Greening Strip.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.get_KG_polygons">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">get_KG_polygons</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">roi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#get_KG_polygons"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.get_KG_polygons" title="Link to this definition"></a></dt>
+<dd><p>Returns polygon representing the Köppen-Geiger climate zone of choice
+If roi is provided, only intersection of climate zone and the geometry is returned.</p>
+<p>Parameters:
+- roi (ee.Geometry, optional): Region of interest to clip the Köppen-Geiger polygon.
+- code (int, optional): Code for Köppen-Geiger zone to get to include. Default is 5 (BSk).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Polygon representing the specified Köppen-Geiger climate zone.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>ee.Geometry</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.get_collection">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">get_collection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EVI'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#get_collection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.get_collection" title="Link to this definition"></a></dt>
+<dd><p>Load data from a given Earth Engine product for a specific region of interest (roi), time period and band.</p>
+<p>Parameters:
+- collection_name (str): The Earth Engine collection ID (e.g., “MODIS/061/MOD13Q1”).
+- roi (ee.Geometry): The region of interest as an Earth Engine Geometry.
+- start_date (str): Start date in ‘YYYY-MM-DD’ format.
+- end_date (str): End date in ‘YYYY-MM-DD’ format.
+- band (str): The band to select from the collection (default is ‘EVI’).</p>
+<p>Returns:
+- ee.ImageCollection: An Earth Engine ImageCollection containing the specified data.
+- scale (float): The scale of the images in the collection.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.get_distribution">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">get_distribution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'delta_evi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title_region</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'the</span> <span class="pre">Region</span> <span class="pre">of</span> <span class="pre">Interest'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#get_distribution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.get_distribution" title="Link to this definition"></a></dt>
+<dd><p>Returns a histogram of sampled values (by increasing scale to reduce pixel count) from
+the specified band of an image, in a  region of interest.</p>
+<p>Parameters:
+- image (ee.Image): Image containing the band to analyse (made for relative EVI change image).
+- roi (ee.Geometry): Region of interest to sample.
+- band_name (str): Name of the band to sample (default is ‘delta_evi’).
+- title_region (str): Name of region of interest for the histogram plot title (default is ‘Region of Interest’).
+- factor (int): Factor to increase the scale of sampling (default is 20, which reduces pixel count by 20x).</p>
+<p>Returns:
+- None: Displays a histogram plot of the sampled values.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.get_maximum_clean_smooth_server">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">get_maximum_clean_smooth_server</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deseasonal_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">whittaker_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#get_maximum_clean_smooth_server"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.get_maximum_clean_smooth_server" title="Link to this definition"></a></dt>
+<dd><p>Combines two collections by taking the point-wise maximum of corresponding images.</p>
+<p>Parameters:
+- deseasonal_collection (ee.ImageCollection): image collection of deseasonalised images.
+- whittaker_collection (ee.ImageCollection): image collection of smoothed images.
+- valid_mask (ee.Image): optional image mask to apply.</p>
+<p>Returns:
+- ee.ImageCollection of max(deseasonal, whittaker) images, preserving timestamps.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.get_roi_from_kmz">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">get_roi_from_kmz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kmz_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#get_roi_from_kmz"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.get_roi_from_kmz" title="Link to this definition"></a></dt>
+<dd><p>Extracts a region of interest (ROI) from a KMZ file and converts it to an Earth Engine Polygon.</p>
+<p>Parameters:
+- kmz_path (str): path to the KMZ file containing the KML data.</p>
+<p>Returns:
+- ee.Geometry.Polygon: An Earth Engine Polygon representing the ROI.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.histogram_sampling_mean_collection">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">histogram_sampling_mean_collection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_max_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#histogram_sampling_mean_collection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.histogram_sampling_mean_collection" title="Link to this definition"></a></dt>
+<dd><p>Compute the mean value of a specified band across an image collection using histogram statistics.
+This function processes each image in the collection to compute the spatial mean value of a specified band.
+It uses histogram statistics to derive the mean value, which is then represented as a 1x1 pixel image.
+The resulting collection will contain spatial mean time series images for the specified band.</p>
+<p>Parameters:
+- image_collection (ee.ImageCollection): The input image collection to process.
+- band_name (str): The name of the band for which to compute the mean.
+- region (ee.Geometry): The region to constrain the analysis.
+- factor (int): The factor by which to scale the mean value (default is 1).
+- hist_max_bins (int): The number of histogram bins to use for the reduction (default is 256).</p>
+<p>Returns:
+- ee.ImageCollection of 1x1 images containing the mean values.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.initialise_ee">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">initialise_ee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#initialise_ee"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.initialise_ee" title="Link to this definition"></a></dt>
+<dd><p>Initialise Earth Engine with your Google Cloud project ID.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>project</strong> (<em>str</em>) – The Earth Engine project ID. If None, returns an error message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.interpolate_missing_points">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">interpolate_missing_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EVI'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#interpolate_missing_points"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.interpolate_missing_points" title="Link to this definition"></a></dt>
+<dd><p>Linearly interpolates missing points temporally by walking
+through each image and filling gaps as:</p>
+<blockquote>
+<div><p>value = prev_value + (next_value - prev_value) * time_ratio</p>
+</div></blockquote>
+<p>Parameters:
+- collection (ee.ImageCollection): single-band images with a ‘system:time_start’ property.
+- band_name (str): name of the band to interpolate (default ‘EVI’).
+- valid_mask (ee.Image): optional mask to apply to all outputs.</p>
+<p>Returns:
+- ee.ImageCollection: An Image collection with the same length as the input,</p>
+<blockquote>
+<div><p>where masked pixels in each image band have been temporally
+interpolated points.</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.iterative_savgol_smoothing">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">iterative_savgol_smoothing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polyorder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#iterative_savgol_smoothing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.iterative_savgol_smoothing" title="Link to this definition"></a></dt>
+<dd><p>Performs iterative Savitzky-Golay smoothing on a time series of images,
+weighting residuals at each step to refine the fit.</p>
+<p>Parameters:
+- image_collection (ee.ImageCollection): a collection of images to fit with Savitzky-Golay
+- weights_collection (ee.ImageCollection): a collection of weights for each image in the time series
+- window_length (int): the length of the Savitzky-Golay filter window (must be odd)
+- polyorder (int): the order of the polynomial to fit (must be less than window_length)
+- max_iterations (int): maximum number of iterations to refine the fit (default is 10)
+- valid_mask (ee.Image): optional mask to apply to all outputs</p>
+<p>Returns:
+- ee.ImageCollection: An ImageCollection where each image is the result of the iterative Savitzky-Golay smoothing</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.mann_kendall_test">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">mann_kendall_test</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">processed_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theil_sen_img</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau_thresh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_thresh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#mann_kendall_test"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.mann_kendall_test" title="Link to this definition"></a></dt>
+<dd><p>Classify statistical significance of Theil-Sen slope and Conover intercept
+using Mann-Kendall test on the processed image collection.</p>
+<p>Parameters:
+- processed_collection (ee.ImageCollection): Processed image collection with a ‘system:time_start’ property.
+- theil_sen_img (ee.Image): Image with ‘slope’ and ‘intercept’ bands computed over the full collection.
+- band_name (str): The name of the band in the original collection to analyze.
+- tau_thresh (float): Threshold for Kendall’s τ to classify greening/browning (default is 0.2).
+- p_thresh (float): Threshold for p-value to classify significance (default is 0.05).</p>
+<p>Returns:
+- ee.Image: An image with bands:</p>
+<blockquote>
+<div><p>‘slope’, ‘intercept’, ‘tau’, ‘p_value’ and a valid ‘system:time_start’ property.</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.plot_two_collections_dual_axes">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">plot_two_collections_dual_axes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ic1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ic2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#plot_two_collections_dual_axes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.plot_two_collections_dual_axes" title="Link to this definition"></a></dt>
+<dd><p>Plots the time series of pixel values for two ImageCollections,
+assuming each Image has exactly one pixel (or you just want the pixel at (0,0)).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.processing_pipeline">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">processing_pipeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EVI'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#processing_pipeline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.processing_pipeline" title="Link to this definition"></a></dt>
+<dd><p>Given an image collection, this function calls the entire processing pipeline and returns two images of relative change,
+with and without statistically significant pixels.
+The pipeline includes:
+1. Masking pixels with less than 29.3% valid data.
+2. Interpolating missing temporal values using linear interpolation.
+3. Deseasonalising the time series using a moving-window convolution for trend and seasonal means.
+4. Smoothing the time series using Whittaker smoothing.
+5. Calculating the upper envelope using weights and Savitzky-Golay iterative smoothing.
+6. Resmoothing the collection with Whittaker smoothing.
+7. Finding the overall trend with Theil-Sen slope and Conover intercept.
+8. Evaluating statistical significance of results via Mann-Kendall test.
+9. Calculating relative EVI change.</p>
+<p>Parameters:
+- image_collection (ee.ImageCollection): An image collection of single-band images with ‘system:time_start’.
+- roi (ee.Geometry): Region of interest for processing.
+- band_name (str): The name of the band to process (default is ‘EVI’).</p>
+<p>Returns:
+- ee.Image: An image of relative EVI change for all pixels.
+- ee.Image: An image of relative EVI change for statistically significant pixels only.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.relative_evi_change">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">relative_evi_change</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trend_img</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">series_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">truncated_collection</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#relative_evi_change"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.relative_evi_change" title="Link to this definition"></a></dt>
+<dd><p>Calculate relative EVI change (delta EVI) from a Theil-Sen trend image for pixels
+that are classified as statistically significant by Mann-Kendall test.</p>
+<p>Parameters:
+- trend_img (ee.Image): Image with ‘slope’, ‘intercept’, and ‘trend’ bands.
+- series_length (int or ee.Number): Original number of time steps (L).
+- truncated_collection (ee.ImageCollection): ImageCollection after seasonal decomposition (length M).</p>
+<p>Returns:
+- ee.Image: An image of relative EVI change (delta EVI) with the following properties:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>band ‘delta_evi’ clamped to ±200%</p></li>
+<li><p>a valid numeric ‘system:time_start’</p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.remove_seasonal_component">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">remove_seasonal_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">23</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#remove_seasonal_component"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.remove_seasonal_component" title="Link to this definition"></a></dt>
+<dd><p>Decomposes a time series into trend + seasonal components and reconstructs a deseasonalised series.
+Uses a moving-window convolution for trend and grouping by season index for seasonal means
+inspired by statsmodel’s seasonal_decompose.</p>
+<p>Parameters:
+- collection (ee.ImageCollection): An image collection of single-band images with ‘system:time_start’.
+- period (int): number of time steps in the seasonal cycle (default is 23 (16-day data points for a year on average)).
+- valid_mask (ee.Image): optional ee.Image mask to apply to output images.</p>
+<p>Returns:
+- ee.ImageCollection of deseasonalised images with original properties and masks.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.theil_sen_conover">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">theil_sen_conover</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ic</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'EVI'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#theil_sen_conover"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.theil_sen_conover" title="Link to this definition"></a></dt>
+<dd><p>Compute the Theil-Sen slope and Conover intercept for a time series, given an image collection
+and the band to estimate from.</p>
+<p>Paramteres:
+- ic (ee.ImageCollection): a collection of images with a single band named ‘band_name’ and timestamp property ‘system:time_start’
+- band_name (str): the name of the band to treat as y in the time series (default is ‘EVI’)</p>
+<p>Returns:
+- ee.Image: an image with two bands:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>‘slope’     — Sen’s slope (Theil-Sen estimator)</p></li>
+<li><p>‘intercept’ — Conover intercept (median(y) - slope*median(x))</p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="khloros.khloros.whittaker_smoothing">
+<span class="sig-prename descclassname"><span class="pre">khloros.khloros.</span></span><span class="sig-name descname"><span class="pre">whittaker_smoothing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_param</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/khloros/khloros.html#whittaker_smoothing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#khloros.khloros.whittaker_smoothing" title="Link to this definition"></a></dt>
+<dd><p>Am iterative Whittaker smoothing algorithm to smooth a time series of images.</p>
+<p>Parameters:
+- collection (ee.ImageCollection): the collection of images to smooth.
+- lambda_param (float): the smoothing parameter (default is 10).
+- max_iterations (int): maximum number of iterations to run (default is 5).
+- valid_mask (ee.Image): optional mask to apply to all outputs.</p>
+<p>Returns:
+- ee.ImageCollection: The smoothed collection of images.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="Quickstart" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
